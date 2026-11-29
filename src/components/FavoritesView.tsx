@@ -1,4 +1,5 @@
 import { Heart } from 'lucide-react';
+import emptyFavorites from '../assets/art/empty-favorites.webp';
 import { allCards } from '../data/cards';
 import { useLibraryStore } from '../store/useLibraryStore';
 import type { Card } from '../types';
@@ -16,7 +17,7 @@ export function FavoritesView({ onBack }: { onBack: () => void }) {
       <PageHeader title="收藏的題目" onBack={onBack} />
       {cards.length === 0 ? (
         <div className="flex flex-1 flex-col items-center justify-center gap-3 px-10 text-center text-muted">
-          <Heart className="size-10" aria-hidden="true" />
+          <img src={emptyFavorites} alt="" aria-hidden="true" width={144} height={144} draggable={false} className="size-36" />
           <p>還沒有收藏。玩的時候遇到喜歡的題目，按愛心就會留在這裡。</p>
         </div>
       ) : (

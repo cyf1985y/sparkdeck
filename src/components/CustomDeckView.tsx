@@ -1,6 +1,7 @@
 import { Download, Link2, Pencil, Trash2, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
 import type { ChangeEvent, FormEvent } from 'react';
+import emptyCustom from '../assets/art/empty-custom.webp';
 import { DEPTH_LABEL } from '../data/decks';
 import { exportJson, MAX_PROMPT_LENGTH, parseImportText, shareUrl } from '../lib/customDeck';
 import { useLibraryStore } from '../store/useLibraryStore';
@@ -224,9 +225,10 @@ export function CustomDeckView({ onBack, notice }: { onBack: () => void; notice?
             已有 {cards.length} 張
           </h2>
           {cards.length === 0 ? (
-            <p className="text-sm text-muted">
-              還沒有自己的題目。新增之後，開局時就能選「我的私房牌組」。
-            </p>
+            <div className="flex flex-col items-center gap-2 py-2 text-center">
+              <img src={emptyCustom} alt="" aria-hidden="true" width={112} height={112} draggable={false} className="size-28" />
+              <p className="text-sm text-muted">還沒有自己的題目。新增之後，開局時就能選「我的私房牌組」。</p>
+            </div>
           ) : (
             <ul className="space-y-3">
               {cards.map((card) => (

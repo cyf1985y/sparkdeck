@@ -225,9 +225,7 @@ export function GameSetup() {
                   onClick={() => setDraftSettings(presetPatch(preset))}
                   className={`${selectableClass(on)} flex min-h-16 min-w-0 flex-col items-center justify-center gap-0.5 px-1.5 py-2 text-center`}
                 >
-                  <span className="text-xl leading-none" aria-hidden="true">
-                    {preset.emoji}
-                  </span>
+                  <img src={preset.icon} alt="" aria-hidden="true" width={28} height={28} draggable={false} className="size-7" />
                   <span className="text-sm leading-tight font-bold">{preset.name}</span>
                 </button>
               );
@@ -256,9 +254,7 @@ export function GameSetup() {
                   // emoji 與勾選圓圈在上排，名稱獨佔下排的完整寬度，窄螢幕也不會斷在詞中間。
                   className={`${selectableClass(on)} flex min-h-16 min-w-0 flex-col items-start gap-1 px-2.5 py-2`}
                 >
-                  <span className="text-lg leading-none" aria-hidden="true">
-                    {deck.emoji}
-                  </span>
+                  <img src={deck.icon} alt="" aria-hidden="true" width={24} height={24} draggable={false} className="size-6" />
                   <span className="w-full min-w-0">
                     <span className="block text-sm leading-snug font-bold break-words">{deck.name}</span>
                     <span className="block truncate text-xs text-muted">{deck.audience}</span>

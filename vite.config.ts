@@ -29,7 +29,7 @@ export default defineConfig({
       },
       workbox: {
         // 中文字型切成上百個子集檔，不預先快取，用到才存。
-        globPatterns: ['**/*.{js,css,html,svg,png}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webp}'],
         runtimeCaching: [
           {
             urlPattern: /\.woff2?$/,
