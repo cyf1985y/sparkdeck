@@ -116,7 +116,8 @@ export function InfoDialog({ open, title, onClose, children, fallbackFocus }: In
         onClose();
         const target = returnFocus.current;
         returnFocus.current = null;
-        if (target?.isConnected) target.focus();
+        // 觸發元素已卸載，或正在收合退場（inert）時，改用備援焦點。
+        if (target?.isConnected && !target.closest('[inert]')) target.focus();
         else fallbackFocus?.current?.focus();
       }}
       className="m-auto w-[min(24rem,calc(100vw-2rem))] max-h-[min(40rem,calc(100dvh-2rem))] flex-col rounded-3xl bg-card p-0 text-ink shadow-xl backdrop:bg-ink/50 open:flex"

@@ -49,6 +49,21 @@ button,
   outline-offset: 2px;
 }
 
+/*
+ * 系統開啟「減少動態效果」時：CSS 轉場只保留顏色與透明度（移位、縮放、旋轉直接到位），
+ * 關鍵影格動畫縮成瞬間。motion 的 JS 動畫另由 MotionConfig reducedMotion="user" 處理。
+ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    transition-property: color, background-color, border-color, opacity !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 /* 牌背：插畫圖案疊在原本的漸層上；圖片還沒載入時仍有漸層可看。 */
 .card-back {
   background:

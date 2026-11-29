@@ -14,7 +14,7 @@ import {
   UserPlus,
   X,
 } from 'lucide-react';
-import { motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
 import { allCards } from '../data/cards';
@@ -157,7 +157,7 @@ export function GameSetup() {
     if (!target) return;
     pendingFocus.current = null;
     const el = target === 'input' ? inputRef.current : chipRefs.current.get(target);
-    (el?.isConnected ? el : advancedToggleRef.current)?.focus();
+    (el?.isConnected && !el.closest('[inert]') ? el : advancedToggleRef.current)?.focus();
   }, [players]);
 
   const toggleDeck = (id: DeckCategory) => {
@@ -345,7 +345,7 @@ export function GameSetup() {
                   onClick={() => toggleDeck(deck.id)}
                   // 邊框固定 2px，選中只換顏色；勾選徽章絕對定位，不佔寬度，選取前後不換列。
                   // 選滿時其餘膠囊改虛線邊框、淡底，一眼看出「現在點不了」。
-                  className={`relative flex min-h-11 min-w-0 items-center justify-center gap-1 rounded-full border-2 px-2 text-sm transition active:scale-[0.98] ${
+                  className={`relative flex min-h-11 min-w-0 items-center justify-center gap-1 rounded-full border-2 px-2 text-sm transition duration-150 active:scale-[0.98] ${
                     on
                       ? 'border-spark bg-setup-selected font-bold'
                       : blocked
@@ -365,12 +365,13 @@ export function GameSetup() {
                   <span className="min-w-0 truncate whitespace-nowrap">{deck.name}</span>
                   {on && (
                     // 選中（含套用組合）時勾勾彈出一下，讓人看到「真的幫你選好了」。
+                    // 0.85 → 1.05 → 1，約 180ms，像卡榫扣上；減少動態效果時只淡入。
                     <motion.span
                       aria-hidden="true"
                       data-testid="deck-check"
-                      initial={reduceMotion ? false : { scale: 0 }}
-                      animate={{ scale: 1 }}
-                      transition={{ type: 'spring', stiffness: 600, damping: 16 }}
+                      initial={reduceMotion ? { opacity: 0 } : { scale: 0.85, opacity: 0 }}
+                      animate={reduceMotion ? { opacity: 1 } : { scale: [0.85, 1.05, 1], opacity: 1 }}
+                      transition={{ duration: 0.18, ease: 'easeOut', times: [0, 0.6, 1] }}
                       className="absolute -top-1.5 -right-1 flex size-4 items-center justify-center rounded-full bg-spark text-white ring-2 ring-paper"
                     >
                       <Check className="size-3" strokeWidth={3.5} />
@@ -397,9 +398,25 @@ export function GameSetup() {
         </section>
 
         <section aria-labelledby="setup-depth">
-          <h2 id="setup-depth" className={sectionTitle}>
-            想聊到什麼程度？
-          </h2>
+          {/* 說明跟著標題同一行，隨選項切換；不再是控制器下方孤立的一行小字。 */}
+          <div className="mb-2 flex items-baseline justify-between gap-2">
+            <h2 id="setup-depth" className="text-sm font-bold text-muted">
+              想聊到什麼程度？
+            </h2>
+            {depthOption && (
+              <motion.p
+                key={depthOption.id}
+                id="setup-depth-hint"
+                data-testid="setup-depth-hint"
+                initial={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 4 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                className="truncate text-[13px] font-medium text-setup-accent-text"
+              >
+                {depthOption.hint}
+              </motion.p>
+            )}
+          </div>
           <div className="grid grid-cols-3 rounded-xl bg-line/70 p-1" role="group" aria-labelledby="setup-depth">
             {SETUP_DEPTH_OPTIONS.map((opt) => {
               const on = settings.depthMode === opt.id;
@@ -410,27 +427,23 @@ export function GameSetup() {
                   aria-pressed={on}
                   aria-describedby={on ? 'setup-depth-hint' : undefined}
                   onClick={() => setDraftSettings({ depthMode: opt.id })}
-                  className={`min-h-11 rounded-lg text-sm whitespace-nowrap ${
-                    on ? 'bg-card font-bold shadow-sm' : 'font-medium text-muted'
+                  className={`relative min-h-11 rounded-lg text-sm whitespace-nowrap transition-colors duration-150 ${
+                    on ? 'font-bold text-setup-accent-text' : 'font-medium text-muted'
                   }`}
                 >
-                  {opt.short}
+                  {/* 選取滑塊：白底卡片 + 暖橘細框，切換時平滑橫移（減少動態效果時直接跳位）。 */}
+                  {on && (
+                    <motion.span
+                      layoutId="setup-depth-indicator"
+                      aria-hidden="true"
+                      className="absolute inset-0 rounded-lg bg-card shadow-sm ring-1 ring-spark/45"
+                      transition={reduceMotion ? { duration: 0 } : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                    />
+                  )}
+                  <span className="relative">{opt.short}</span>
                 </button>
               );
             })}
-          </div>
-          {/* 說明放在選中那一格的正下方，帶小三角指回去，歸屬一目了然。 */}
-          <div className="mt-1 grid min-h-6 grid-cols-3 px-1" aria-hidden={!depthOption || undefined}>
-            {depthOption && (
-              <p
-                id="setup-depth-hint"
-                data-testid="setup-depth-hint"
-                className="relative justify-self-center pt-1.5 text-[13px] font-medium whitespace-nowrap text-setup-accent-text before:absolute before:top-0 before:left-1/2 before:-translate-x-1/2 before:border-x-[5px] before:border-b-[5px] before:border-x-transparent before:border-b-current before:content-['']"
-                style={{ gridColumnStart: SETUP_DEPTH_OPTIONS.indexOf(depthOption) + 1 }}
-              >
-                {depthOption.hint}
-              </p>
-            )}
           </div>
         </section>
 
@@ -446,7 +459,7 @@ export function GameSetup() {
             className="flex min-h-14 w-full items-start gap-2 rounded-2xl border-2 border-line bg-card px-3 py-2 text-left"
           >
             <ChevronRight
-              className={`mt-0.5 size-5 shrink-0 text-muted transition-transform ${advancedOpen ? 'rotate-90' : ''}`}
+              className={`mt-0.5 size-5 shrink-0 text-muted transition-transform duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] ${advancedOpen ? 'rotate-90' : ''}`}
               aria-hidden="true"
             />
             <span className="min-w-0 flex-1">
@@ -463,9 +476,21 @@ export function GameSetup() {
             </span>
           </button>
 
-          <div id="setup-advanced" className={advancedOpen ? 'mt-4 space-y-5' : ''}>
+          {/* 容器一直存在（給 aria-controls）；內容展開收合時高度加淡入淡出，版面不會瞬間跳動。 */}
+          {/* 收合後退場動畫期間內容還在 DOM，inert 讓它不能被聚焦或點到。 */}
+          <div id="setup-advanced" inert={!advancedOpen}>
+            <AnimatePresence initial={false}>
             {advancedOpen && (
-              <>
+              <motion.div
+                key="advanced"
+                data-testid="setup-advanced-body"
+                initial={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                animate={reduceMotion ? { opacity: 1 } : { height: 'auto', opacity: 1 }}
+                exit={reduceMotion ? { opacity: 0 } : { height: 0, opacity: 0 }}
+                transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                className="overflow-hidden"
+              >
+              <div className="space-y-5 pt-4">
                 <section aria-labelledby="setup-players">
                   <h3 id="setup-players" className={sectionTitle}>
                     誰在場
@@ -660,8 +685,10 @@ export function GameSetup() {
                     </label>
                   </div>
                 </section>
-              </>
+              </div>
+              </motion.div>
             )}
+            </AnimatePresence>
           </div>
         </section>
       </div>
@@ -697,10 +724,11 @@ export function GameSetup() {
             '這個組合沒有題目'
           ) : (
             <>
-              <span>開始聊</span>{' '}
+              {/* 主行動放大；題數退成次要標籤，用細分隔線隔開，不再搶眼。 */}
+              <span className="text-lg">開始聊</span>{' '}
               <span
                 data-testid="setup-count-badge"
-                className="rounded-full bg-card px-2 py-0.5 text-xs font-bold text-setup-accent-text"
+                className="border-l border-white/40 pl-2.5 text-sm font-medium text-white/85"
               >
                 共 <CountNumber value={count} animate={animateCount} /> 題
               </span>

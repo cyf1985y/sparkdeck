@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { act, cleanup, render, screen, within } from '@testing-library/react';
+import { act, cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { DEFAULT_SETTINGS, useGameStore } from '../store/useGameStore';
@@ -558,7 +558,9 @@ describe('GameSetup preview dialog', () => {
     await user.click(screen.getByRole('button', { name: '預覽功能卡與題目' }));
     // jsdom 不會阻擋 modal 背後的點擊，用來模擬觸發按鈕被卸載。
     await act(() => advancedToggle().click());
-    expect(screen.queryByRole('button', { name: '預覽功能卡與題目' })).toBeNull();
+    // 收合退場動畫結束後才卸載；期間已是 inert。
+    expect(byId('setup-advanced').hasAttribute('inert')).toBe(true);
+    await waitFor(() => expect(screen.queryByRole('button', { name: '預覽功能卡與題目' })).toBeNull());
     await user.click(within(dialog()).getByRole('button', { name: '關閉' }));
     expect(document.activeElement).toBe(advancedToggle());
   });
