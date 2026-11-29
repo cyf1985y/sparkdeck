@@ -9,6 +9,10 @@
   --color-line: #e4d9c8;
   --color-spark: #c8401b;
   --color-spark-soft: #fbe6dc;
+  /* 只給設定頁的選取底色用，其他頁面繼續用 spark-soft。 */
+  --color-setup-selected: #fff1ec;
+  /* 設定頁小字用的橘紅：spark 在紙色上只有 4.37:1，這個色達 5.8:1。 */
+  --color-setup-accent-text: #a8320f;
   --color-lv1: #d99a12;
   --color-lv2: #e06a26;
   --color-lv3: #bf3050;

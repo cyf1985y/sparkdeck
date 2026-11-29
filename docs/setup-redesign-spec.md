@@ -2,7 +2,7 @@
 
 - 專案：聊點什麼 SparkDeck（`cyf1985y/sparkdeck`，線上版 https://sparkdeck-delta.vercel.app/ ）
 - 基準 commit：`9657d7e`（審核時 HEAD 為 `2703c53`，兩者只差本文件）
-- 狀態：**已審核（有條件通過，必改項目已全數併入本版）**。尚未實作。
+- 狀態：**已審核（有條件通過，必改項目已全數併入本版）**。已在 `feat/setup-redesign` 分支實作，待驗收後合併。實作中依實測調整的地方已直接寫回本文（3.1、3.2、3.3、3.5）。
 - 範圍：只改「開局設定頁」。抽卡、收藏、自訂題庫頁不在本次範圍，且視覺不得因本次改動而改變。
 
 ## 0. 審核紀錄
@@ -73,12 +73,14 @@ export function effectiveDecks(selected: DeckCategory[], hasCustom: boolean): De
 - 牌組各自的顏色（`DeckMeta.color`）在設定頁不再使用，欄位保留。
 - 所有選項維持 `aria-pressed`，不能只靠顏色區分狀態。
 - 對比要求：文字對背景至少 4.5:1；選取邊框、勾選圓圈等狀態指示至少 3:1。輸入框 placeholder 改用 `text-muted`（不再是 `text-muted/70`）。
+- 設定頁的橘紅小字（成員名單錯誤提示、「預覽任務」按鈕）改用新增的 `--color-setup-accent-text: #A8320F`：`#C8401B` 在紙色背景上只有 4.37:1，未達文字的 4.5:1，新色為 5.8:1。選取邊框與勾選圓圈屬於狀態指示，維持 `#C8401B`。
 
 ### 3.2 場合改為雙欄緊湊卡片（回饋 4a）
 
 - `grid-cols-2`，卡片最小高度 64px，高度隨內容自然增加。
-- 卡片內排列：左側 emoji（20px），右側文字欄（`min-w-0`）；勾選圓圈以絕對定位放在右上角，文字欄保留右側留白避免重疊。
-- 名稱：14px 粗體，**不截斷**，允許自然換行（`職場／Team Building` 在 320px 下預期換兩行）。
+- 卡片內排列：上排為 emoji（18px），勾選圓圈以絕對定位放在右上角；下排為名稱與副標，佔滿卡片寬度（`min-w-0`）。
+  - 實測調整：原本「emoji 在左、文字在右」的排法，在 360 到 389px 寬時名稱會斷在詞中間（例如「大學新生／迎 / 新」），320px 下更會斷成三行；改為上下排後，320px 起名稱除「職場／Team Building」外都是一行。
+- 名稱：14px 粗體，**不截斷**，允許自然換行（`職場／Team Building` 在 390px 以下預期換兩行）。
 - 副標：12px，單行截斷。截斷只是視覺效果，完整文字仍在 DOM 中，可存取名稱完整。
 - 維持可複選。有自訂題目時「我的私房牌組」為第 6 張，排在第三列右欄。
 - 高度以第 4 節的量測目標為準，不再寫死數字。
@@ -94,7 +96,7 @@ export function effectiveDecks(selected: DeckCategory[], hasCustom: boolean): De
 
 **可見摘要列**
 
-- 按鈕下方一行 12px 摘要，置中，窄螢幕允許換成兩行。
+- 按鈕下方一行 12px 摘要，置中，窄螢幕允許換成兩行。每一項連同後面的「·」不斷行，換行只發生在項目之間，「·」不會出現在行首。
 - 格式：`{場合數} 個場合 · {深度} · {計時} · {功能卡} · {額度} · {人數}`，例如：
   `2 個場合 · 漸進深聊 · 60 秒/題 · 含互動卡 · 每人換牌 2 次 · 4 人輪流`
   - 計時：不限時顯示「不限時」，否則顯示「N 秒/題」。
@@ -160,7 +162,7 @@ export function matchesPreset(preset: SetupPreset, settings: GameSettings, effec
 - 移除各列的說明副標；額度是每人或全場共用，改由摘要列（3.3）說明。
 - 換牌額度：`−` 數字 `+` 的 Stepper，範圍 0 到 5，`−`、`+` 各 44x44px（沿用現有）。
 - 每題計時：Pill 三選一（不限時、60 秒、90 秒），每顆最小高度 44px（現為 36px，須調高），群組保留 `role="group"` 與 `aria-label="每題計時"`。
-- 穿插功能卡：開關與標題放在同一個 `<label>` 內（沿用現有）。「預覽任務」是**另一個獨立的** `<button type="button">`，放在 label 之外，最小 44x44px，不會誤觸開關。
+- 穿插功能卡：一列依序為標題、「預覽任務」、開關。標題是 `<label for>`，開關的視覺軌道包在另一個 `<label>` 內，兩者都指向同一個 `role="switch"` 的 checkbox，點標題或開關都能切換，可存取名稱為「穿插功能卡」。「預覽任務」是**獨立的** `<button type="button">`，不在任何 label 內，最小 44x44px，不會誤觸開關。這一列內容固定（約 240px），不換行，開關以 `ml-auto` 固定靠右。
 - **不做摺疊**。理由：加上 Presets 並精簡後只剩三列，摺疊反而多一次點擊，也會把「預覽任務」藏起來。
 
 ### 3.6 成員名單（回饋 3b、6）
@@ -347,7 +349,7 @@ export function buildSetupPreview(
 | `src/types/index.ts` | 新增 `DraftPlayer` |
 | `src/data/decks.ts` | 新增 `PRESETS`、`matchesPreset`、`effectiveDecks` |
 | `src/lib/setupPreview.ts` | 新增：`buildSetupPreview` 純函式 |
-| `src/index.css` | 新增 `--color-setup-selected`；`--color-spark-soft` 不改 |
+| `src/index.css` | 新增 `--color-setup-selected` 與 `--color-setup-accent-text`；`--color-spark-soft` 不改 |
 | `src/store/useGameStore.test.ts` | `start()` 測試輔助函式改用 `draftPlayers`；新增暫離、全員暫離、打亂、上限、重複暱稱測試 |
 | `src/store/useGameStore.persist.test.ts` | 新增：正規化資料形狀矩陣與實際 rehydrate 測試（jsdom 環境） |
 | `src/data/decks.test.ts` | 新增：Preset 比對、`effectiveDecks` 測試 |

@@ -1,4 +1,4 @@
-import type { DeckCategory, DepthLevel, DepthMode } from '../types';
+import type { DeckCategory, DepthLevel, DepthMode, GameSettings } from '../types';
 
 export interface DeckMeta {
   id: DeckCategory;
@@ -54,3 +54,80 @@ export const TIMER_OPTIONS: { value: number | null; label: string }[] = [
   { value: 60, label: '60 秒' },
   { value: 90, label: '90 秒' },
 ];
+
+/**
+ * 設定頁實際生效的場合：去掉目前不可選的 id（例如自訂題庫清空後殘留的 custom），
+ * 保留原順序並去重。題數、Preset 比對、預覽與開局都用這一份。
+ */
+export function effectiveDecks(selected: readonly DeckCategory[], hasCustom: boolean): DeckCategory[] {
+  const available = new Set<DeckCategory>(DECKS.map((d) => d.id));
+  if (hasCustom) available.add('custom');
+  const out: DeckCategory[] = [];
+  for (const id of selected) {
+    if (available.has(id) && !out.includes(id)) out.push(id);
+  }
+  return out;
+}
+
+export type PresetSettings = Pick<
+  GameSettings,
+  'depthMode' | 'timerSeconds' | 'maxPassesPerPlayer' | 'includeWildcards'
+>;
+
+export interface SetupPreset {
+  id: 'icebreaker' | 'deep_night' | 'family';
+  emoji: string;
+  name: string;
+  settings: PresetSettings;
+  /** 有值時套用並比對場合；沒有值的 Preset 不動也不看場合。 */
+  decks?: DeckCategory[];
+  /** 給螢幕閱讀器的補充說明。 */
+  description?: string;
+}
+
+export const PRESETS: SetupPreset[] = [
+  {
+    id: 'icebreaker',
+    emoji: '☕',
+    name: '輕鬆破冰',
+    settings: { depthMode: 'warmup_only', timerSeconds: 60, maxPassesPerPlayer: 2, includeWildcards: true },
+  },
+  {
+    id: 'deep_night',
+    emoji: '🌙',
+    name: '深度夜聊',
+    settings: { depthMode: 'progressive', timerSeconds: null, maxPassesPerPlayer: 2, includeWildcards: true },
+  },
+  {
+    id: 'family',
+    emoji: '🧸',
+    name: '親子家庭局',
+    settings: { depthMode: 'progressive', timerSeconds: 90, maxPassesPerPlayer: 3, includeWildcards: true },
+    decks: ['parents'],
+    description: '會改成只選家長／親子聚會',
+  },
+];
+
+/** 套用 Preset 時要寫入的設定（一次寫入）。 */
+export function presetPatch(preset: SetupPreset): Partial<GameSettings> {
+  return preset.decks ? { ...preset.settings, selectedDecks: [...preset.decks] } : { ...preset.settings };
+}
+
+/** 目前設定是否符合 Preset；effective 為有效場合（見 effectiveDecks）。 */
+export function matchesPreset(
+  preset: SetupPreset,
+  settings: GameSettings,
+  effective: readonly DeckCategory[],
+): boolean {
+  const s = preset.settings;
+  const rulesMatch =
+    settings.depthMode === s.depthMode &&
+    settings.timerSeconds === s.timerSeconds &&
+    settings.maxPassesPerPlayer === s.maxPassesPerPlayer &&
+    settings.includeWildcards === s.includeWildcards;
+  if (!rulesMatch) return false;
+  if (!preset.decks) return true;
+  const want = new Set(preset.decks);
+  const have = new Set(effective);
+  return want.size === have.size && [...want].every((id) => have.has(id));
+}

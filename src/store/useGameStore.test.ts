@@ -1,16 +1,18 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import { cardLookup } from '../data/cards';
+import type { DraftPlayer } from '../types';
 import { DEFAULT_SETTINGS, useGameStore } from './useGameStore';
 
 const lookup = cardLookup([]);
 const game = () => useGameStore.getState();
 const session = () => game().session!;
 const current = () => lookup(session().currentCardId!)!;
+const draft = (names: string[]): DraftPlayer[] => names.map((name, i) => ({ id: `d${i}`, name, away: false }));
 
 function start(names: string[], patch = {}) {
   useGameStore.setState({
     session: null,
-    draftNames: names,
+    draftPlayers: draft(names),
     draftSettings: { ...DEFAULT_SETTINGS, selectedDecks: ['friends', 'workplace'], ...patch },
   });
   game().startGame();
@@ -123,6 +125,115 @@ describe('game store', () => {
     expect(sawGrant && sawDelegate).toBe(true);
     skipWildcards();
   });
+
+  it('leaves away players out of the rotation, in roster order', () => {
+    useGameStore.setState({
+      session: null,
+      draftPlayers: [
+        { id: 'a', name: '阿明', away: false },
+        { id: 'b', name: '小美', away: true },
+        { id: 'c', name: '大雄', away: false },
+      ],
+      draftSettings: { ...DEFAULT_SETTINGS, selectedDecks: ['friends'], includeWildcards: false },
+    });
+    game().startGame();
+    expect(session().anonymous).toBe(false);
+    expect(session().players.map((p) => p.name)).toEqual(['阿明', '大雄']);
+    expect(session().currentPlayerIndex).toBe(0);
+    // 草稿名單不因開局而改變。
+    expect(game().draftPlayers.find((p) => p.id === 'b')?.away).toBe(true);
+  });
+
+  it('treats an all-away roster as anonymous', () => {
+    useGameStore.setState({
+      session: null,
+      draftPlayers: [
+        { id: 'a', name: '阿明', away: true },
+        { id: 'b', name: '小美', away: true },
+      ],
+    });
+    game().startGame();
+    expect(session().anonymous).toBe(true);
+    expect(session().players).toHaveLength(1);
+  });
+
+  it('editing the draft roster does not touch the running session', () => {
+    const before = session();
+    game().toggleDraftPlayerAway('d0');
+    game().removeDraftPlayer('d1');
+    game().addDraftPlayer('新來的');
+    expect(session()).toBe(before);
+  });
+});
+
+describe('draft roster', () => {
+  beforeEach(() => useGameStore.setState({ draftPlayers: [] }));
+  const names = () => game().draftPlayers.map((p) => p.name);
+
+  it('trims, truncates and rejects empty or duplicate names', () => {
+    expect(game().addDraftPlayer('  小美  ')).toBe('ok');
+    expect(game().addDraftPlayer('   ')).toBe('empty');
+    expect(game().addDraftPlayer('小美')).toBe('duplicate');
+    expect(game().addDraftPlayer('一二三四五六七八九十甲乙丙')).toBe('ok');
+    expect(names()).toEqual(['小美', '一二三四五六七八九十甲乙']);
+  });
+
+  it('gives every player a unique stable id', () => {
+    game().fillExamplePlayers();
+    const ids = game().draftPlayers.map((p) => p.id);
+    expect(new Set(ids).size).toBe(4);
+    game().toggleDraftPlayerAway(ids[1]);
+    expect(game().draftPlayers.map((p) => p.id)).toEqual(ids);
+  });
+
+  it('counts away players toward the 12-player limit', () => {
+    for (let i = 1; i <= 12; i++) expect(game().addDraftPlayer(`P${i}`)).toBe('ok');
+    for (const p of game().draftPlayers) game().toggleDraftPlayerAway(p.id);
+    expect(game().addDraftPlayer('P13')).toBe('full');
+    expect(game().draftPlayers).toHaveLength(12);
+  });
+
+  it('fills the example only when the roster is empty', () => {
+    game().fillExamplePlayers();
+    expect(names()).toEqual(['阿明', '小美', '大雄', '怡君']);
+    game().removeDraftPlayer(game().draftPlayers[0].id);
+    game().fillExamplePlayers();
+    expect(names()).toEqual(['小美', '大雄', '怡君']);
+  });
+
+  it('toggling away keeps the position', () => {
+    game().fillExamplePlayers();
+    const id = game().draftPlayers[1].id;
+    game().toggleDraftPlayerAway(id);
+    game().toggleDraftPlayerAway(id);
+    expect(names()).toEqual(['阿明', '小美', '大雄', '怡君']);
+    expect(game().draftPlayers[1].away).toBe(false);
+  });
+
+  it('shuffle keeps the same members with their away state, and can be undone', () => {
+    game().fillExamplePlayers();
+    game().toggleDraftPlayerAway(game().draftPlayers[2].id);
+    const original = game().draftPlayers;
+    const before = game().shuffleDraftPlayers();
+    expect(before).toEqual(original.map((p) => p.id));
+    const after = game().draftPlayers;
+    expect([...after].sort((a, b) => a.id.localeCompare(b.id))).toEqual(
+      [...original].sort((a, b) => a.id.localeCompare(b.id)),
+    );
+    game().setDraftPlayerOrder(before);
+    expect(game().draftPlayers).toEqual(original);
+  });
+
+  it('setDraftPlayerOrder ignores unknown ids and keeps unlisted players', () => {
+    game().fillExamplePlayers();
+    const [a, b, c, d] = game().draftPlayers.map((p) => p.id);
+    game().setDraftPlayerOrder([c, 'ghost', a]);
+    expect(game().draftPlayers.map((p) => p.id)).toEqual([c, a, b, d]);
+  });
+});
+
+describe('game store timers', () => {
+  beforeEach(() => start(['小安', '阿哲', 'Mia'], { includeWildcards: false }));
 
   it('timer starts on reveal only when enabled', () => {
     game().reveal();

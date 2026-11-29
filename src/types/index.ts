@@ -41,7 +41,16 @@ export interface Player {
   passesRemaining: number;
 }
 
-export type DepthMode = 'progressive' | 'warmup_only' | 'deep_only' | 'mixed';
+/** 設定頁的成員草稿：陣列順序就是輪流順序。 */
+export interface DraftPlayer {
+  /** 穩定 id，建立時產生，之後不變；與局內的玩家 id 無關。 */
+  id: string;
+  /** 已 trim，1 到 12 字。 */
+  name: string;
+  away: boolean;
+}
+
+export type DepthMode ='progressive' | 'warmup_only' | 'deep_only' | 'mixed';
 
 export interface GameSettings {
   selectedDecks: DeckCategory[];
