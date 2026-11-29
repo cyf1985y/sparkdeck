@@ -10,4 +10,4 @@ createRoot(document.getElementById('root')!).render(
 );
 
 // 中文字型的 @font-face 很大，延後載入，不擋住第一次畫面。
-void import('./fonts');
+void import('./fonts').then(({ warmFontCache }) => warmFontCache());

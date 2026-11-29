@@ -36,6 +36,8 @@ export default defineConfig({
             handler: 'CacheFirst',
             options: {
               cacheName: 'fonts',
+              // 字型請求帶 Origin 標頭，回應若有 Vary: Origin 會讓離線時比對不到快取。
+              matchOptions: { ignoreVary: true },
               expiration: { maxEntries: 400, maxAgeSeconds: 60 * 60 * 24 * 365 },
             },
           },
