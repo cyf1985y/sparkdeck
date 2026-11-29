@@ -1,4 +1,18 @@
-import { Eye, Heart, Minus, PenLine, Play, Plus, Shuffle, Sparkles, Undo2, UserPlus, X } from 'lucide-react';
+import {
+  Check,
+  ChevronRight,
+  Eye,
+  Heart,
+  Minus,
+  PenLine,
+  Play,
+  Plus,
+  Shuffle,
+  Sparkles,
+  Undo2,
+  UserPlus,
+  X,
+} from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { FormEvent, KeyboardEvent } from 'react';
@@ -6,12 +20,14 @@ import { allCards } from '../data/cards';
 import {
   CUSTOM_DECK,
   DECKS,
-  DEPTH_MODES,
+  MAX_SELECTED_DECKS,
   PRESETS,
+  SETUP_DEPTH_OPTIONS,
   TIMER_OPTIONS,
-  effectiveDecks,
+  deckMeta,
   matchesPreset,
   presetPatch,
+  setupDecks,
 } from '../data/decks';
 import { selectPool } from '../lib/deck';
 import { buildSetupPreview } from '../lib/setupPreview';
@@ -20,7 +36,6 @@ import { useLibraryStore } from '../store/useLibraryStore';
 import type { DeckCategory, DraftPlayer, GameSettings } from '../types';
 import { SetupPreviewDialog } from './SetupPreviewDialog';
 import {
-  CheckCircle,
   btnGhost,
   btnPrimary,
   btnSecondary,
@@ -42,17 +57,25 @@ const sectionTitle = 'mb-2 text-sm font-bold text-muted';
 const ruleRow = 'flex min-h-12 flex-wrap items-center gap-x-3 gap-y-2';
 const smallBtn = `${btnSecondary} min-h-11 px-3 text-sm`;
 
-/** 底部摘要列的各項，例如「2 個場合 · 漸進深聊 · 60 秒/題 · 含互動卡 · 每人換牌 2 次 · 4 人輪流」。 */
-function setupSummary(settings: GameSettings, deckCount: number, presentCount: number): string[] {
-  if (deckCount === 0) return ['先選一個場合'];
-  const depth = DEPTH_MODES.find((m) => m.id === settings.depthMode)?.name ?? '';
-  const timer = settings.timerSeconds ? `${settings.timerSeconds} 秒/題` : '不限時';
-  const wild = settings.includeWildcards ? '含互動卡' : '不含互動卡';
+const DECK_LIMIT_MESSAGE = `已選 ${MAX_SELECTED_DECKS} 個，先取消一個`;
+
+/** 收合列摘要，例如「3 人輪流、1 人暫離 · 每人可換 2 張 · 限時 60 秒 · 含功能卡」。 */
+function advancedSummary(settings: GameSettings, players: readonly DraftPlayer[]): string[] {
+  const present = players.filter((p) => !p.away).length;
+  const away = players.length - present;
+  const people =
+    players.length === 0
+      ? '不記名'
+      : present === 0
+        ? '全員暫離'
+        : away > 0
+          ? `${present} 人輪流、${away} 人暫離`
+          : `${present} 人輪流`;
   const n = settings.maxPassesPerPlayer;
-  const passes = n === 0 ? '不能換牌' : presentCount > 0 ? `每人換牌 ${n} 次` : `全場共用換牌 ${n} 次`;
-  const parts = [`${deckCount} 個場合`, depth, timer, wild, passes];
-  if (presentCount > 0) parts.push(`${presentCount} 人輪流`);
-  return parts;
+  const passes = n === 0 ? '不能換牌' : present > 0 ? `每人可換 ${n} 張` : `全場可換 ${n} 張`;
+  const timer = settings.timerSeconds ? `限時 ${settings.timerSeconds} 秒` : '不限時';
+  const wild = settings.includeWildcards ? '含功能卡' : '不含功能卡';
+  return [people, passes, timer, wild];
 }
 
 /** 題數數字：值改變時縮放回彈一次；首次載入與減少動態效果時不播放。 */
@@ -94,23 +117,28 @@ export function GameSetup() {
   const [nameInput, setNameInput] = useState('');
   const [nameError, setNameError] = useState('');
   const [previewOpen, setPreviewOpen] = useState(false);
+  const [advancedOpen, setAdvancedOpen] = useState(false);
+  const [deckLimitMessage, setDeckLimitMessage] = useState('');
   /** 打亂前的順序；名單之後有任何變更就失效。 */
   const [undo, setUndo] = useState<{ before: string[]; key: string } | null>(null);
 
   const inputRef = useRef<HTMLInputElement>(null);
+  const advancedToggleRef = useRef<HTMLButtonElement>(null);
   const chipRefs = useRef(new Map<string, HTMLButtonElement>());
   const pendingFocus = useRef<string | null>(null);
 
   const hasCustom = customCards.length > 0;
   const decks = hasCustom ? [...DECKS, CUSTOM_DECK] : DECKS;
-  const selected = effectiveDecks(settings.selectedDecks, hasCustom);
+  const selected = setupDecks(settings.selectedDecks, hasCustom);
+  const atDeckLimit = selected.length >= MAX_SELECTED_DECKS;
   const cards = useMemo(() => allCards(customCards), [customCards]);
   const pool = selectPool(cards, { ...settings, selectedDecks: selected });
   const count = pool.questions.length;
   const preview = buildSetupPreview(cards, settings, selected);
+  const depthOption = SETUP_DEPTH_OPTIONS.find((o) => o.id === settings.depthMode);
 
-  const presentCount = players.filter((p) => !p.away).length;
   const full = players.length >= MAX_PLAYERS;
+  const presentCount = players.filter((p) => !p.away).length;
   const showUndo = undo !== null && undo.key === rosterKey(players);
 
   // 題數動畫：首次載入不播放，之後題數真的改變才播放（記錄上一個值的寫法）。
@@ -122,19 +150,30 @@ export function GameSetup() {
   }
   const animateCount = countChanged && !reduceMotion;
 
-  // 刪除成員後移動焦點。
+  // 刪除成員後移動焦點；目標已不在畫面上時改聚焦收合列。
   useEffect(() => {
     const target = pendingFocus.current;
     if (!target) return;
     pendingFocus.current = null;
-    if (target === 'input') inputRef.current?.focus();
-    else chipRefs.current.get(target)?.focus();
+    const el = target === 'input' ? inputRef.current : chipRefs.current.get(target);
+    (el?.isConnected ? el : advancedToggleRef.current)?.focus();
   }, [players]);
 
-  const toggleDeck = (id: DeckCategory) =>
-    setDraftSettings({
-      selectedDecks: selected.includes(id) ? selected.filter((d) => d !== id) : [...selected, id],
-    });
+  const toggleDeck = (id: DeckCategory) => {
+    const on = selected.includes(id);
+    // 被阻擋的膠囊只有 aria-disabled，事件照常進來，所以在這裡擋（滑鼠、Enter、Space 都走這裡）。
+    if (!on && atDeckLimit) {
+      setDeckLimitMessage(DECK_LIMIT_MESSAGE);
+      return;
+    }
+    setDeckLimitMessage('');
+    setDraftSettings({ selectedDecks: on ? selected.filter((d) => d !== id) : [...selected, id] });
+  };
+
+  const toggleAdvanced = () => {
+    if (advancedOpen) setNameError('');
+    setAdvancedOpen(!advancedOpen);
+  };
 
   const addName = (e: FormEvent) => {
     e.preventDefault();
@@ -175,29 +214,31 @@ export function GameSetup() {
   const resumable = session?.phase === 'playing';
   const statusText =
     selected.length === 0 ? '先選一個場合' : count === 0 ? '這個組合沒有題目' : `共 ${count} 題`;
+  const headerBtn = `${btnGhost} min-w-11 max-[359px]:px-2`;
 
   return (
     <div className="flex h-full flex-col">
       <header className="flex items-center gap-1 px-5 pb-3">
-        <div className="flex-1">
-          <h1 className="flex items-center gap-2 text-2xl font-bold">
-            <Sparkles className="size-6 text-spark" aria-hidden="true" />
+        <div className="min-w-0 flex-1">
+          <h1 className="flex items-center gap-2 text-2xl font-bold whitespace-nowrap">
+            <Sparkles className="size-6 shrink-0 text-spark" aria-hidden="true" />
             聊點什麼
           </h1>
-          <p className="text-sm text-muted">一支手機傳著玩的破冰話題卡</p>
+          {/* 窄於 360px 時縮小一級，避免斷出孤字。 */}
+          <p className="text-sm text-muted max-[359px]:text-xs">一支手機傳著玩的話題卡</p>
         </div>
-        <button type="button" className={btnGhost} onClick={() => setScreen('favorites')}>
+        <button type="button" className={headerBtn} onClick={() => setScreen('favorites')}>
           <Heart className="size-4" aria-hidden="true" />
           收藏
         </button>
-        <button type="button" className={btnGhost} onClick={() => setScreen('custom')}>
+        <button type="button" className={headerBtn} onClick={() => setScreen('custom')}>
           <PenLine className="size-4" aria-hidden="true" />
           自訂
         </button>
       </header>
 
       {/* relative：讓 sr-only（絕對定位）的元素留在捲動區內，不撐高整個文件。 */}
-      <div className="relative min-h-0 flex-1 space-y-6 overflow-y-auto px-5 pb-6">
+      <div className="relative min-h-0 flex-1 space-y-5 overflow-y-auto px-5 pb-6" data-testid="setup-scroll">
         {resumable && (
           <div className="flex items-center gap-3 rounded-2xl bg-spark-soft p-3 pl-4">
             <p className="flex-1 text-sm font-medium">
@@ -211,7 +252,7 @@ export function GameSetup() {
 
         <section aria-labelledby="setup-presets">
           <h2 id="setup-presets" className={sectionTitle}>
-            快速套用
+            快速選一組
           </h2>
           <div className="grid grid-cols-3 gap-2" role="group" aria-labelledby="setup-presets">
             {PRESETS.map((preset) => {
@@ -221,271 +262,344 @@ export function GameSetup() {
                   key={preset.id}
                   type="button"
                   aria-pressed={on}
-                  aria-describedby={preset.description ? `preset-desc-${preset.id}` : undefined}
-                  onClick={() => setDraftSettings(presetPatch(preset))}
+                  aria-label={`${preset.name}，${preset.subtitle}`}
+                  aria-describedby={`preset-desc-${preset.id}`}
+                  onClick={() => {
+                    setDeckLimitMessage('');
+                    setDraftSettings(presetPatch(preset));
+                  }}
                   className={`${selectableClass(on)} flex min-h-16 min-w-0 flex-col items-center justify-center gap-0.5 px-1.5 py-2 text-center`}
                 >
                   <img src={preset.icon} alt="" aria-hidden="true" width={28} height={28} draggable={false} className="size-7" />
                   <span className="text-sm leading-tight font-bold">{preset.name}</span>
+                  <span className="text-xs leading-tight text-muted">{preset.subtitle}</span>
                 </button>
               );
             })}
           </div>
-          {PRESETS.filter((p) => p.description).map((p) => (
+          {/* 說明放在按鈕外，才不會被算進按鈕的可存取名稱。 */}
+          {PRESETS.map((p) => (
             <span key={p.id} id={`preset-desc-${p.id}`} className="sr-only">
-              {p.description}
+              套用後場合改為：{p.decks.map((id) => deckMeta(id).name).join('、')}
             </span>
           ))}
         </section>
 
         <section aria-labelledby="setup-decks">
-          <h2 id="setup-decks" className={sectionTitle}>
-            今天是什麼場合？（可複選）
-          </h2>
-          <div className="grid grid-cols-2 gap-2">
+          <div className="mb-2 flex items-baseline gap-2">
+            <h2 id="setup-decks" className="text-sm font-bold text-muted">
+              今天跟誰聊？
+            </h2>
+            <span id="setup-deck-limit-hint" className="text-xs text-muted">
+              最多 {MAX_SELECTED_DECKS} 個
+            </span>
+          </div>
+          <div className="grid grid-cols-2 gap-2 min-[360px]:grid-cols-3" role="group" aria-labelledby="setup-decks">
             {decks.map((deck) => {
               const on = selected.includes(deck.id);
+              const blocked = !on && atDeckLimit;
               return (
                 <button
                   key={deck.id}
                   type="button"
                   aria-pressed={on}
+                  aria-disabled={blocked || undefined}
+                  aria-describedby={blocked ? 'setup-deck-limit-hint' : undefined}
                   onClick={() => toggleDeck(deck.id)}
-                  // emoji 與勾選圓圈在上排，名稱獨佔下排的完整寬度，窄螢幕也不會斷在詞中間。
-                  className={`${selectableClass(on)} flex min-h-16 min-w-0 flex-col items-start gap-1 px-2.5 py-2`}
+                  // 邊框固定 2px，選中只換顏色；勾選徽章絕對定位，不佔寬度，選取前後不換列。
+                  className={`relative flex min-h-11 min-w-0 items-center justify-center gap-1 rounded-full border-2 px-2 text-sm transition active:scale-[0.98] ${
+                    on ? 'border-spark bg-setup-selected font-bold' : 'border-line bg-card'
+                  } ${blocked ? 'text-muted' : ''}`}
                 >
-                  <img src={deck.icon} alt="" aria-hidden="true" width={24} height={24} draggable={false} className="size-6" />
-                  <span className="w-full min-w-0">
-                    <span className="block text-sm leading-snug font-bold break-words">{deck.name}</span>
-                    <span className="block truncate text-xs text-muted">{deck.audience}</span>
-                  </span>
-                  <CheckCircle on={on} className="absolute top-2 right-2" />
+                  <img
+                    src={deck.icon}
+                    alt=""
+                    aria-hidden="true"
+                    width={18}
+                    height={18}
+                    draggable={false}
+                    className={`size-[18px] shrink-0 ${blocked ? 'opacity-60' : ''}`}
+                  />
+                  <span className="min-w-0 truncate whitespace-nowrap">{deck.name}</span>
+                  {on && (
+                    <span
+                      aria-hidden="true"
+                      data-testid="deck-check"
+                      className="absolute -top-1.5 -right-1 flex size-4 items-center justify-center rounded-full bg-spark text-white ring-2 ring-paper"
+                    >
+                      <Check className="size-3" strokeWidth={3.5} />
+                    </span>
+                  )}
                 </button>
               );
             })}
           </div>
+          <p id="setup-deck-limit-status" role="status" className="sr-only">
+            {deckLimitMessage}
+          </p>
         </section>
 
         <section aria-labelledby="setup-depth">
           <h2 id="setup-depth" className={sectionTitle}>
-            想聊多深？
+            想聊到什麼程度？
           </h2>
-          <div className="grid grid-cols-2 gap-2" role="group" aria-labelledby="setup-depth">
-            {DEPTH_MODES.map((mode) => {
-              const on = settings.depthMode === mode.id;
+          <div className="grid grid-cols-3 rounded-xl bg-line/70 p-1" role="group" aria-labelledby="setup-depth">
+            {SETUP_DEPTH_OPTIONS.map((opt) => {
+              const on = settings.depthMode === opt.id;
               return (
                 <button
-                  key={mode.id}
+                  key={opt.id}
                   type="button"
                   aria-pressed={on}
-                  onClick={() => setDraftSettings({ depthMode: mode.id })}
-                  className={`${selectableClass(on)} min-h-16 min-w-0 px-3 py-2`}
+                  aria-describedby={on ? 'setup-depth-hint' : undefined}
+                  onClick={() => setDraftSettings({ depthMode: opt.id })}
+                  className={`min-h-11 rounded-lg text-sm whitespace-nowrap ${
+                    on ? 'bg-card font-bold shadow-sm' : 'font-medium text-muted'
+                  }`}
                 >
-                  <span className="block font-bold">{mode.name}</span>
-                  <span className="block text-xs text-muted">{mode.hint}</span>
+                  {opt.short}
                 </button>
               );
             })}
           </div>
-        </section>
-
-        <section aria-labelledby="setup-players">
-          <h2 id="setup-players" className={sectionTitle}>
-            誰在場？（可以不填）
-          </h2>
-          <form onSubmit={addName} className="flex gap-2">
-            <input
-              ref={inputRef}
-              className={setupFieldClass}
-              value={nameInput}
-              onChange={(e) => {
-                setNameInput(e.target.value);
-                if (nameError) setNameError('');
-              }}
-              onKeyDown={onNameKeyDown}
-              placeholder="輸入暱稱後按 Enter，例如：阿明、小美"
-              aria-label="玩家暱稱"
-              aria-describedby="setup-name-hint"
-              maxLength={MAX_NAME_LENGTH}
-              enterKeyHint="done"
-              disabled={full}
-            />
-            <button type="submit" className={`${btnSecondary} min-h-11 shrink-0`} disabled={!nameInput.trim() || full}>
-              <Plus className="size-4" aria-hidden="true" />
-              加入
-            </button>
-          </form>
-          <p id="setup-name-hint" className="mt-1 text-xs text-setup-accent-text empty:hidden" role="alert">
-            {nameError || (full ? `最多 ${MAX_PLAYERS} 人` : '')}
+          <p id="setup-depth-hint" className="mt-1.5 min-h-5 text-xs text-muted">
+            {depthOption?.hint ?? ''}
           </p>
-
-          {players.length > 0 ? (
-            <>
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {numberPlayers(players).map(({ player: p, num }, i) => {
-                  const label = p.away ? `${p.name}，暫離` : `${num} 號 ${p.name}`;
-                  return (
-                    <li
-                      key={p.id}
-                      className={`inline-flex max-w-full items-center rounded-full border-2 ${
-                        p.away ? 'border-dashed border-muted bg-paper' : 'border-line bg-card'
-                      }`}
-                    >
-                      <button
-                        ref={(el) => {
-                          if (el) chipRefs.current.set(p.id, el);
-                          else chipRefs.current.delete(p.id);
-                        }}
-                        type="button"
-                        aria-pressed={!p.away}
-                        aria-label={label}
-                        onClick={() => {
-                          toggleDraftPlayerAway(p.id);
-                        }}
-                        className="inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-full pl-2 text-sm font-medium"
-                      >
-                        {num !== null && (
-                          <span
-                            aria-hidden="true"
-                            className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white tabular-nums"
-                          >
-                            {num}
-                          </span>
-                        )}
-                        <span aria-hidden="true" className="max-w-[8rem] truncate">
-                          {p.name}
-                        </span>
-                        {p.away && (
-                          <span aria-hidden="true" className="text-xs text-muted">
-                            暫離
-                          </span>
-                        )}
-                      </button>
-                      <button
-                        type="button"
-                        aria-label={p.away ? `移除 ${p.name}（暫離）` : `移除 ${num} 號 ${p.name}`}
-                        onClick={() => removePlayer(i)}
-                        className="flex size-11 shrink-0 items-center justify-center rounded-full text-muted"
-                      >
-                        <X className="size-4" aria-hidden="true" />
-                      </button>
-                    </li>
-                  );
-                })}
-              </ul>
-              <p className="mt-2 text-xs text-muted">
-                {presentCount === 0
-                  ? '全員暫離，開局時全場共用換牌額度'
-                  : '點名字可切換暫離，暫離的人不會被點到。'}
-              </p>
-              {players.length >= 2 && (
-                <div className="mt-2 flex flex-wrap gap-2">
-                  <button type="button" className={smallBtn} onClick={shufflePlayers}>
-                    <Shuffle className="size-4" aria-hidden="true" />
-                    隨機打亂順序
-                  </button>
-                  {showUndo && (
-                    <button type="button" className={smallBtn} onClick={undoShuffle}>
-                      <Undo2 className="size-4" aria-hidden="true" />
-                      復原
-                    </button>
-                  )}
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
-              <p className="flex-1 text-xs text-muted">填了會自動輪流點名，每個人各有自己的換牌額度。</p>
-              <button type="button" className={smallBtn} onClick={fillExamplePlayers}>
-                <UserPlus className="size-4" aria-hidden="true" />
-                帶入 4 人範例
-              </button>
-            </div>
-          )}
         </section>
 
-        <section aria-labelledby="setup-rules" className="space-y-1">
-          <h2 id="setup-rules" className={sectionTitle}>
-            控場規則
-          </h2>
-          <div className={ruleRow}>
-            <p className="flex-1 font-medium">換牌額度</p>
-            <div className="flex items-center gap-1">
-              <button
-                type="button"
-                className={`${btnSecondary} min-h-11 w-11 px-0`}
-                aria-label="減少換牌次數"
-                disabled={settings.maxPassesPerPlayer <= 0}
-                onClick={() => setDraftSettings({ maxPassesPerPlayer: settings.maxPassesPerPlayer - 1 })}
-              >
-                <Minus className="size-4" aria-hidden="true" />
-              </button>
-              <span className="w-12 text-center font-bold tabular-nums" aria-live="polite">
-                {settings.maxPassesPerPlayer} 次
+        <section>
+          <button
+            ref={advancedToggleRef}
+            type="button"
+            aria-expanded={advancedOpen}
+            aria-controls="setup-advanced"
+            aria-label="進階控場與名單（選填）"
+            aria-describedby="setup-advanced-summary"
+            onClick={toggleAdvanced}
+            className="flex min-h-14 w-full items-start gap-2 rounded-2xl border-2 border-line bg-card px-3 py-2 text-left"
+          >
+            <ChevronRight
+              className={`mt-0.5 size-5 shrink-0 text-muted transition-transform ${advancedOpen ? 'rotate-90' : ''}`}
+              aria-hidden="true"
+            />
+            <span className="min-w-0 flex-1">
+              <span className="block font-bold">進階控場與名單（選填）</span>
+              <span id="setup-advanced-summary" className="block text-xs leading-relaxed text-muted">
+                {/* 每一項連同分隔號不斷行，換行時「·」不會跑到行首。 */}
+                {advancedSummary(settings, players).map((part, i, all) => (
+                  <span key={i}>
+                    {i > 0 && ' '}
+                    <span className="whitespace-nowrap">{i < all.length - 1 ? `${part} ·` : part}</span>
+                  </span>
+                ))}
               </span>
-              <button
-                type="button"
-                className={`${btnSecondary} min-h-11 w-11 px-0`}
-                aria-label="增加換牌次數"
-                disabled={settings.maxPassesPerPlayer >= MAX_PASSES}
-                onClick={() => setDraftSettings({ maxPassesPerPlayer: settings.maxPassesPerPlayer + 1 })}
-              >
-                <Plus className="size-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
+            </span>
+          </button>
 
-          <div className={ruleRow}>
-            <p className="flex-1 font-medium whitespace-nowrap">每題計時</p>
-            <div className="flex rounded-xl bg-line/70 p-1" role="group" aria-label="每題計時">
-              {TIMER_OPTIONS.map((opt) => (
-                <button
-                  key={opt.label}
-                  type="button"
-                  aria-pressed={settings.timerSeconds === opt.value}
-                  onClick={() => setDraftSettings({ timerSeconds: opt.value })}
-                  className={`min-h-11 rounded-lg px-3 text-sm font-medium whitespace-nowrap ${
-                    settings.timerSeconds === opt.value ? 'bg-card shadow-sm' : 'text-muted'
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
-            </div>
-          </div>
+          <div id="setup-advanced" className={advancedOpen ? 'mt-4 space-y-5' : ''}>
+            {advancedOpen && (
+              <>
+                <section aria-labelledby="setup-players">
+                  <h3 id="setup-players" className={sectionTitle}>
+                    誰在場
+                  </h3>
+                  <form onSubmit={addName} className="flex gap-2">
+                    <input
+                      ref={inputRef}
+                      className={setupFieldClass}
+                      value={nameInput}
+                      onChange={(e) => {
+                        setNameInput(e.target.value);
+                        if (nameError) setNameError('');
+                      }}
+                      onKeyDown={onNameKeyDown}
+                      placeholder="輸入暱稱後按 Enter，例如：阿明、小美"
+                      aria-label="玩家暱稱"
+                      aria-describedby="setup-name-hint"
+                      maxLength={MAX_NAME_LENGTH}
+                      enterKeyHint="done"
+                      disabled={full}
+                    />
+                    <button
+                      type="submit"
+                      className={`${btnSecondary} min-h-11 shrink-0`}
+                      disabled={!nameInput.trim() || full}
+                    >
+                      <Plus className="size-4" aria-hidden="true" />
+                      加入
+                    </button>
+                  </form>
+                  <p id="setup-name-hint" className="mt-1 text-xs text-setup-accent-text empty:hidden" role="alert">
+                    {nameError || (full ? `最多 ${MAX_PLAYERS} 人` : '')}
+                  </p>
 
-          {/* 內容固定（約 240px），不換行，開關固定靠右。 */}
-          <div className="flex min-h-12 items-center gap-x-2">
-            <label htmlFor="setup-wildcards" className="font-medium whitespace-nowrap">
-              穿插功能卡
-            </label>
-            <button
-              type="button"
-              className={`${btnGhost} min-w-11 shrink-0 px-2 whitespace-nowrap text-setup-accent-text`}
-              onClick={() => setPreviewOpen(true)}
-            >
-              <Eye className="size-4" aria-hidden="true" />
-              預覽任務
-            </button>
-            <label className="ml-auto flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-end">
-              <input
-                id="setup-wildcards"
-                type="checkbox"
-                role="switch"
-                className="peer sr-only"
-                checked={settings.includeWildcards}
-                onChange={(e) => setDraftSettings({ includeWildcards: e.target.checked })}
-              />
-              <span
-                aria-hidden="true"
-                className="relative h-7 w-12 rounded-full bg-line transition peer-checked:bg-spark peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-spark after:absolute after:top-0.5 after:left-0.5 after:size-6 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5"
-              />
-            </label>
+                  {players.length > 0 ? (
+                    <>
+                      <ul className="mt-2 flex flex-wrap gap-2">
+                        {numberPlayers(players).map(({ player: p, num }, i) => {
+                          const label = p.away ? `${p.name}，暫離` : `${num} 號 ${p.name}`;
+                          return (
+                            <li
+                              key={p.id}
+                              className={`inline-flex max-w-full items-center rounded-full border-2 ${
+                                p.away ? 'border-dashed border-muted bg-paper' : 'border-line bg-card'
+                              }`}
+                            >
+                              <button
+                                ref={(el) => {
+                                  if (el) chipRefs.current.set(p.id, el);
+                                  else chipRefs.current.delete(p.id);
+                                }}
+                                type="button"
+                                aria-pressed={!p.away}
+                                aria-label={label}
+                                onClick={() => {
+                                  toggleDraftPlayerAway(p.id);
+                                }}
+                                className="inline-flex min-h-11 min-w-11 items-center gap-1.5 rounded-full pl-2 text-sm font-medium"
+                              >
+                                {num !== null && (
+                                  <span
+                                    aria-hidden="true"
+                                    className="flex size-6 shrink-0 items-center justify-center rounded-full bg-ink text-xs font-bold text-white tabular-nums"
+                                  >
+                                    {num}
+                                  </span>
+                                )}
+                                <span aria-hidden="true" className="max-w-[8rem] truncate">
+                                  {p.name}
+                                </span>
+                                {p.away && (
+                                  <span aria-hidden="true" className="text-xs text-muted">
+                                    暫離
+                                  </span>
+                                )}
+                              </button>
+                              <button
+                                type="button"
+                                aria-label={p.away ? `移除 ${p.name}，暫離` : `移除 ${num} 號 ${p.name}`}
+                                onClick={() => removePlayer(i)}
+                                className="flex size-11 shrink-0 items-center justify-center rounded-full text-muted"
+                              >
+                                <X className="size-4" aria-hidden="true" />
+                              </button>
+                            </li>
+                          );
+                        })}
+                      </ul>
+                      <p className="mt-2 text-xs text-muted">
+                        {presentCount === 0 ? '全員暫離，開局時全場共用換牌額度' : '點名字可切換暫離'}
+                      </p>
+                      {players.length >= 2 && (
+                        <div className="mt-2 flex flex-wrap gap-2">
+                          <button type="button" className={smallBtn} onClick={shufflePlayers}>
+                            <Shuffle className="size-4" aria-hidden="true" />
+                            隨機打亂順序
+                          </button>
+                          {showUndo && (
+                            <button type="button" className={smallBtn} onClick={undoShuffle}>
+                              <Undo2 className="size-4" aria-hidden="true" />
+                              復原
+                            </button>
+                          )}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                      <p className="flex-1 text-xs text-muted">填了會輪流點名</p>
+                      <button type="button" className={smallBtn} onClick={fillExamplePlayers}>
+                        <UserPlus className="size-4" aria-hidden="true" />
+                        帶入 4 人範例
+                      </button>
+                    </div>
+                  )}
+                </section>
+
+                <section aria-label="控場規則" className="space-y-1">
+                  <div className={ruleRow}>
+                    <p className="flex-1 font-medium">可換牌</p>
+                    <div className="flex items-center gap-1">
+                      <button
+                        type="button"
+                        className={`${btnSecondary} min-h-11 w-11 px-0`}
+                        aria-label="減少可換牌張數"
+                        disabled={settings.maxPassesPerPlayer <= 0}
+                        onClick={() => setDraftSettings({ maxPassesPerPlayer: settings.maxPassesPerPlayer - 1 })}
+                      >
+                        <Minus className="size-4" aria-hidden="true" />
+                      </button>
+                      <span className="w-12 text-center font-bold tabular-nums" aria-live="polite">
+                        {settings.maxPassesPerPlayer} 張
+                      </span>
+                      <button
+                        type="button"
+                        className={`${btnSecondary} min-h-11 w-11 px-0`}
+                        aria-label="增加可換牌張數"
+                        disabled={settings.maxPassesPerPlayer >= MAX_PASSES}
+                        onClick={() => setDraftSettings({ maxPassesPerPlayer: settings.maxPassesPerPlayer + 1 })}
+                      >
+                        <Plus className="size-4" aria-hidden="true" />
+                      </button>
+                    </div>
+                  </div>
+
+                  <div className={ruleRow}>
+                    <p className="flex-1 font-medium whitespace-nowrap">限時作答</p>
+                    <div className="flex rounded-xl bg-line/70 p-1" role="group" aria-label="限時作答">
+                      {TIMER_OPTIONS.map((opt) => (
+                        <button
+                          key={opt.label}
+                          type="button"
+                          aria-pressed={settings.timerSeconds === opt.value}
+                          onClick={() => setDraftSettings({ timerSeconds: opt.value })}
+                          className={`min-h-11 rounded-lg px-3 text-sm font-medium whitespace-nowrap ${
+                            settings.timerSeconds === opt.value ? 'bg-card shadow-sm' : 'text-muted'
+                          }`}
+                        >
+                          {opt.label}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* 固定單列不換行，開關固定靠右。 */}
+                  <div className="flex min-h-12 items-center gap-x-2">
+                    <label htmlFor="setup-wildcards" className="font-medium whitespace-nowrap">
+                      混入功能卡
+                    </label>
+                    <button
+                      type="button"
+                      aria-label="預覽功能卡與題目"
+                      className={`${btnGhost} min-w-11 shrink-0 px-2 whitespace-nowrap text-setup-accent-text`}
+                      onClick={() => setPreviewOpen(true)}
+                    >
+                      <Eye className="size-4" aria-hidden="true" />
+                      預覽
+                    </button>
+                    <label className="ml-auto flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-end">
+                      <input
+                        id="setup-wildcards"
+                        type="checkbox"
+                        role="switch"
+                        className="peer sr-only"
+                        checked={settings.includeWildcards}
+                        onChange={(e) => setDraftSettings({ includeWildcards: e.target.checked })}
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="relative h-7 w-12 rounded-full bg-line transition peer-checked:bg-spark peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-spark after:absolute after:top-0.5 after:left-0.5 after:size-6 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5"
+                      />
+                    </label>
+                  </div>
+                </section>
+              </>
+            )}
           </div>
         </section>
       </div>
 
-      <div className="relative border-t border-line bg-paper px-5 pt-3">
+      <div className="relative border-t border-line bg-paper px-5 pt-3" data-testid="setup-start-bar">
         <button
           type="button"
           className={`${btnPrimary} w-full`}
@@ -501,21 +615,18 @@ export function GameSetup() {
           ) : count === 0 ? (
             '這個組合沒有題目'
           ) : (
-            <span>
-              開始聊，共 <CountNumber value={count} animate={animateCount} /> 題
-            </span>
+            <>
+              <span>開始聊</span>{' '}
+              <span
+                data-testid="setup-count-badge"
+                className="rounded-full bg-card px-2 py-0.5 text-xs font-bold text-setup-accent-text"
+              >
+                共 <CountNumber value={count} animate={animateCount} /> 題
+              </span>
+            </>
           )}
         </button>
-        <p className="mt-1.5 text-center text-xs leading-relaxed text-balance text-muted" data-testid="setup-summary">
-          {/* 每一項連同分隔號不斷行，換行時「·」不會跑到行首。 */}
-          {setupSummary(settings, selected.length, presentCount).map((part, i, all) => (
-            <span key={part}>
-              {i > 0 && ' '}
-              <span className="whitespace-nowrap">{i < all.length - 1 ? `${part} ·` : part}</span>
-            </span>
-          ))}
-        </p>
-        <p role="status" className="sr-only">
+        <p id="setup-count-status" role="status" className="sr-only">
           {statusText}
         </p>
       </div>
@@ -526,6 +637,7 @@ export function GameSetup() {
         preview={preview}
         hasDecks={selected.length > 0}
         includeWildcards={settings.includeWildcards}
+        fallbackFocus={advancedToggleRef}
       />
     </div>
   );

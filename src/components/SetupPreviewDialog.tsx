@@ -1,3 +1,4 @@
+import type { RefObject } from 'react';
 import { DEPTH_LABEL } from '../data/decks';
 import type { SetupPreview } from '../lib/setupPreview';
 import { InfoDialog } from './ui';
@@ -8,14 +9,22 @@ interface SetupPreviewDialogProps {
   preview: SetupPreview;
   hasDecks: boolean;
   includeWildcards: boolean;
+  fallbackFocus?: RefObject<HTMLElement | null>;
 }
 
 const subTitle = 'text-sm font-bold text-ink';
 const emptyText = 'mt-1 text-sm text-muted';
 
-export function SetupPreviewDialog({ open, onClose, preview, hasDecks, includeWildcards }: SetupPreviewDialogProps) {
+export function SetupPreviewDialog({
+  open,
+  onClose,
+  preview,
+  hasDecks,
+  includeWildcards,
+  fallbackFocus,
+}: SetupPreviewDialogProps) {
   return (
-    <InfoDialog open={open} title="預覽任務" onClose={onClose}>
+    <InfoDialog open={open} title="預覽任務" onClose={onClose} fallbackFocus={fallbackFocus}>
       {!hasDecks ? (
         <p className="text-sm text-muted">先選一個場合，就能看到會出現哪些任務</p>
       ) : (

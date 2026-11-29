@@ -232,6 +232,25 @@ describe('draft roster', () => {
   });
 });
 
+describe('legacy mixed sessions', () => {
+  it('can be continued and reset as mixed with three decks', () => {
+    const decks = ['friends', 'workplace', 'couples'] as const;
+    start(['A', 'B'], { selectedDecks: [...decks], depthMode: 'mixed' });
+    // 首頁改版後設定頁不會產生這種 session，但舊資料可能有；store 不應改動它。
+    expect(session().settings.depthMode).toBe('mixed');
+    const before = session().answeredCount;
+    skipWildcards();
+    game().reveal();
+    game().answer();
+    expect(session().answeredCount).toBe(before + 1);
+    game().resetDeck();
+    expect(session().settings.depthMode).toBe('mixed');
+    expect(session().settings.selectedDecks).toEqual([...decks]);
+    expect(session().phase).toBe('playing');
+    expect(session().discardedIds).toEqual([]);
+  });
+});
+
 describe('game store timers', () => {
   beforeEach(() => start(['小安', '阿哲', 'Mia'], { includeWildcards: false }));
 

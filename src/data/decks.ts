@@ -5,8 +5,8 @@ import iconFriends from '../assets/art/deck-friends.webp';
 import iconParents from '../assets/art/deck-parents.webp';
 import iconWorkplace from '../assets/art/deck-workplace.webp';
 import iconDeepNight from '../assets/art/preset-deep-night.webp';
-import iconFamily from '../assets/art/preset-family.webp';
 import iconIcebreaker from '../assets/art/preset-icebreaker.webp';
+import iconLively from '../assets/art/preset-lively.webp';
 import type { DeckCategory, DepthLevel, DepthMode, GameSettings } from '../types';
 
 export interface DeckMeta {
@@ -20,16 +20,16 @@ export interface DeckMeta {
 }
 
 export const DECKS: DeckMeta[] = [
-  { id: 'freshmen', name: '大學新生／迎新', audience: '宿營、室友、社團', emoji: '🎒', icon: iconFreshmen, color: '#1F8A7B' },
-  { id: 'friends', name: '好友聚會／深聊', audience: '老朋友、出遊過夜', emoji: '🌙', icon: iconFriends, color: '#5350C9' },
-  { id: 'parents', name: '家長／親子聚會', audience: '班級家長、親子社群', emoji: '🧸', icon: iconParents, color: '#B8741A' },
-  { id: 'couples', name: '曖昧／情侶對談', audience: '約會對象、伴侶', emoji: '💞', icon: iconCouples, color: '#C73A62' },
-  { id: 'workplace', name: '職場／Team Building', audience: '新同事、跨部門', emoji: '☕', icon: iconWorkplace, color: '#2F6FC4' },
+  { id: 'freshmen', name: '初識破冰', audience: '宿營、室友、社團', emoji: '🎒', icon: iconFreshmen, color: '#1F8A7B' },
+  { id: 'friends', name: '好友深聊', audience: '老朋友、出遊過夜', emoji: '🌙', icon: iconFriends, color: '#5350C9' },
+  { id: 'parents', name: '親子家長', audience: '班級家長、親子社群', emoji: '🧸', icon: iconParents, color: '#B8741A' },
+  { id: 'couples', name: '曖昧升溫', audience: '約會對象、伴侶', emoji: '💞', icon: iconCouples, color: '#C73A62' },
+  { id: 'workplace', name: '職場同事', audience: '新同事、跨部門', emoji: '☕', icon: iconWorkplace, color: '#2F6FC4' },
 ];
 
 export const CUSTOM_DECK: DeckMeta = {
   id: 'custom',
-  name: '我的私房牌組',
+  name: '我的題目',
   audience: '你自己寫的題目',
   emoji: '✍️',
   icon: iconCustom,
@@ -61,6 +61,13 @@ export const DEPTH_MODES: { id: DepthMode; name: string; hint: string }[] = [
   { id: 'deep_only', name: '直接深聊', hint: '只抽 Lv.2 與 Lv.3' },
 ];
 
+/** 設定頁的深度分段控制：只有三段，「隨機混搭」只保留在底層與進行中的舊對局。 */
+export const SETUP_DEPTH_OPTIONS: { id: DepthMode; short: string; hint: string }[] = [
+  { id: 'warmup_only', short: '輕鬆', hint: '輕鬆好接話' },
+  { id: 'progressive', short: '漸進', hint: '從日常聊到想法' },
+  { id: 'deep_only', short: '深聊', hint: '少客套多真心' },
+];
+
 export const TIMER_OPTIONS: { value: number | null; label: string }[] = [
   { value: null, label: '不限時' },
   { value: 60, label: '60 秒' },
@@ -81,55 +88,64 @@ export function effectiveDecks(selected: readonly DeckCategory[], hasCustom: boo
   return out;
 }
 
+export const MAX_SELECTED_DECKS = 2;
+
+/**
+ * 首頁使用的場合：先依 effectiveDecks 過濾不可用的 id，再取前 2 個。
+ * 選中狀態、上限、題數、Preset 比對、預覽與開局都用這一份；截斷只在首頁做，不在 store 做。
+ */
+export function setupDecks(selected: readonly DeckCategory[], hasCustom: boolean): DeckCategory[] {
+  return effectiveDecks(selected, hasCustom).slice(0, MAX_SELECTED_DECKS);
+}
+
 export type PresetSettings = Pick<
   GameSettings,
   'depthMode' | 'timerSeconds' | 'maxPassesPerPlayer' | 'includeWildcards'
 >;
 
 export interface SetupPreset {
-  id: 'icebreaker' | 'deep_night' | 'family';
-  emoji: string;
+  id: 'icebreaker' | 'deep_talk' | 'lively';
   icon: string;
   name: string;
+  subtitle: string;
   settings: PresetSettings;
-  /** 有值時套用並比對場合；沒有值的 Preset 不動也不看場合。 */
-  decks?: DeckCategory[];
-  /** 給螢幕閱讀器的補充說明。 */
-  description?: string;
+  /** 套用時寫入、比對時以集合比較；最多 MAX_SELECTED_DECKS 個。 */
+  decks: DeckCategory[];
 }
 
 export const PRESETS: SetupPreset[] = [
   {
     id: 'icebreaker',
-    emoji: '☕',
     icon: iconIcebreaker,
-    name: '輕鬆破冰',
-    settings: { depthMode: 'warmup_only', timerSeconds: 60, maxPassesPerPlayer: 2, includeWildcards: true },
+    name: '破冰暖身',
+    subtitle: '輕鬆聊',
+    settings: { depthMode: 'warmup_only', timerSeconds: null, maxPassesPerPlayer: 2, includeWildcards: true },
+    decks: ['freshmen', 'workplace'],
   },
   {
-    id: 'deep_night',
-    emoji: '🌙',
+    id: 'deep_talk',
     icon: iconDeepNight,
-    name: '深度夜聊',
+    name: '朋友深聊',
+    subtitle: '慢慢走心',
     settings: { depthMode: 'progressive', timerSeconds: null, maxPassesPerPlayer: 2, includeWildcards: true },
+    decks: ['friends'],
   },
   {
-    id: 'family',
-    emoji: '🧸',
-    icon: iconFamily,
-    name: '親子家庭局',
-    settings: { depthMode: 'progressive', timerSeconds: 90, maxPassesPerPlayer: 3, includeWildcards: true },
-    decks: ['parents'],
-    description: '會改成只選家長／親子聚會',
+    id: 'lively',
+    icon: iconLively,
+    name: '熱鬧開聊',
+    subtitle: '節奏快一點',
+    settings: { depthMode: 'progressive', timerSeconds: 60, maxPassesPerPlayer: 1, includeWildcards: true },
+    decks: ['freshmen', 'friends'],
   },
 ];
 
-/** 套用 Preset 時要寫入的設定（一次寫入）。 */
+/** 套用 Preset 時要寫入的設定（一次寫入，含場合）。 */
 export function presetPatch(preset: SetupPreset): Partial<GameSettings> {
-  return preset.decks ? { ...preset.settings, selectedDecks: [...preset.decks] } : { ...preset.settings };
+  return { ...preset.settings, selectedDecks: [...preset.decks] };
 }
 
-/** 目前設定是否符合 Preset；effective 為有效場合（見 effectiveDecks）。 */
+/** 目前設定是否符合 Preset；effective 為首頁的有效場合（見 setupDecks），以集合比較。 */
 export function matchesPreset(
   preset: SetupPreset,
   settings: GameSettings,
@@ -142,7 +158,6 @@ export function matchesPreset(
     settings.maxPassesPerPlayer === s.maxPassesPerPlayer &&
     settings.includeWildcards === s.includeWildcards;
   if (!rulesMatch) return false;
-  if (!preset.decks) return true;
   const want = new Set(preset.decks);
   const have = new Set(effective);
   return want.size === have.size && [...want].every((id) => have.has(id));

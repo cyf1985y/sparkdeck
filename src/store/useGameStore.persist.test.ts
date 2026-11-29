@@ -70,7 +70,7 @@ describe('normalizePersistedGame', () => {
     for (const draftNames of [undefined, null, '小安', { a: 1 }]) {
       const out = normalizePersistedGame({ ...OLD_STATE, draftNames });
       expect(out.draftPlayers).toEqual([]);
-      expect(out.draftSettings.depthMode).toBe('mixed');
+      expect(out.draftSettings.depthMode).toBe('progressive');
       expect(out.session).toEqual(SESSION);
     }
   });
@@ -220,6 +220,41 @@ describe('rehydrate from localStorage', () => {
     store(JSON.stringify({ state: { ...stored().state, draftPlayers: before }, version: 2 }));
     await useGameStore.persist.rehydrate();
     expect(game().draftPlayers).toEqual(before);
+  });
+
+  describe('draft policy for the home redesign', () => {
+    const MIXED_SESSION: GameSession = {
+      ...SESSION,
+      settings: { ...DEFAULT_SETTINGS, depthMode: 'mixed', selectedDecks: ['friends', 'workplace', 'couples'] },
+    };
+    const MIXED_STATE = {
+      screen: 'game',
+      session: MIXED_SESSION,
+      draftSettings: { ...DEFAULT_SETTINGS, depthMode: 'mixed', selectedDecks: ['friends', 'workplace', 'couples'] },
+      draftPlayers: [{ id: 'a', name: '阿明', away: false }],
+    };
+    const cases: [string, string][] = [
+      ['version 0', JSON.stringify({ state: MIXED_STATE, version: 0 })],
+      ['version 1', JSON.stringify({ state: MIXED_STATE, version: 1 })],
+      ['version 2', JSON.stringify({ state: MIXED_STATE, version: 2 })],
+      ['no version', JSON.stringify({ state: MIXED_STATE })],
+    ];
+    for (const [label, raw] of cases) {
+      it(`${label}: only the draft depth becomes progressive; decks and session stay`, async () => {
+        store(raw);
+        await useGameStore.persist.rehydrate();
+        expect(game().draftSettings.depthMode).toBe('progressive');
+        expect(game().draftSettings.selectedDecks).toEqual(['friends', 'workplace', 'couples']);
+        expect(game().session).toEqual(MIXED_SESSION);
+        expect(game().session?.settings.depthMode).toBe('mixed');
+      });
+    }
+
+    it('is idempotent', () => {
+      const once = normalizePersistedGame(MIXED_STATE);
+      expect(once.draftSettings.depthMode).toBe('progressive');
+      expect(normalizePersistedGame(once)).toEqual(once);
+    });
   });
 
   it('ignores a bare object without state', async () => {

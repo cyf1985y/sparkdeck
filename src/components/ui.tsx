@@ -1,6 +1,6 @@
 import { Check, ChevronLeft, Star, X } from 'lucide-react';
 import { useEffect, useId, useRef } from 'react';
-import type { ReactNode } from 'react';
+import type { ReactNode, RefObject } from 'react';
 import { DEPTH_COLOR, DEPTH_LABEL } from '../data/decks';
 import type { DepthLevel } from '../types';
 
@@ -83,13 +83,15 @@ interface InfoDialogProps {
   title: string;
   onClose: () => void;
   children: ReactNode;
+  /** 開啟前的元素已不在畫面上時，關閉後改聚焦這個元素。 */
+  fallbackFocus?: RefObject<HTMLElement | null>;
 }
 
 /**
  * 只有內容與關閉按鈕的對話框。開啟時焦點移到關閉按鈕，
- * 關閉（Esc 或按鈕）後把焦點還給開啟前的元素。
+ * 關閉（Esc 或按鈕）後把焦點還給開啟前的元素；該元素已被移除時改用 fallbackFocus。
  */
-export function InfoDialog({ open, title, onClose, children }: InfoDialogProps) {
+export function InfoDialog({ open, title, onClose, children, fallbackFocus }: InfoDialogProps) {
   const ref = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const returnFocus = useRef<HTMLElement | null>(null);
@@ -112,8 +114,10 @@ export function InfoDialog({ open, title, onClose, children }: InfoDialogProps) 
       aria-labelledby={titleId}
       onClose={() => {
         onClose();
-        returnFocus.current?.focus();
+        const target = returnFocus.current;
         returnFocus.current = null;
+        if (target?.isConnected) target.focus();
+        else fallbackFocus?.current?.focus();
       }}
       className="m-auto w-[min(24rem,calc(100vw-2rem))] max-h-[min(40rem,calc(100dvh-2rem))] flex-col rounded-3xl bg-card p-0 text-ink shadow-xl backdrop:bg-ink/50 open:flex"
     >

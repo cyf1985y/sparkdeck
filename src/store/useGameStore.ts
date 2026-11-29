@@ -121,7 +121,11 @@ function normalizeSettings(raw: unknown): GameSettings {
     }
     out.selectedDecks = decks;
   }
-  if (typeof raw.depthMode === 'string' && DEPTH_MODE_IDS.has(raw.depthMode)) {
+  // 設定頁不再提供「隨機混搭」：草稿中的 mixed 明確改為 progressive（不依賴預設值恰好相同）。
+  // 只用於草稿；session.settings 不經過這裡，進行中的 mixed 對局原樣保留。
+  if (raw.depthMode === 'mixed') {
+    out.depthMode = 'progressive';
+  } else if (typeof raw.depthMode === 'string' && DEPTH_MODE_IDS.has(raw.depthMode)) {
     out.depthMode = raw.depthMode as GameSettings['depthMode'];
   }
   if (typeof raw.includeWildcards === 'boolean') out.includeWildcards = raw.includeWildcards;
