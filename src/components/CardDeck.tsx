@@ -1,9 +1,10 @@
 import { Sparkles, UserPlus } from 'lucide-react';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
+import sparkleArt from '../assets/art/card-back-sparkle.webp';
 import { splitWildcard } from '../data/cards';
 import type { Card } from '../types';
 import { FollowUpDrawer } from './FollowUpDrawer';
-import { DepthLamps } from './ui';
+import { DepthStars } from './ui';
 
 interface CardDeckProps {
   card: Card;
@@ -90,7 +91,7 @@ function SwipeCard({ card, revealed, delegateActive, exitDirection, onReveal, on
           aria-label="翻牌"
           className="card-back absolute inset-0 flex flex-col items-center justify-center gap-3 rounded-[2rem] text-white shadow-lg [backface-visibility:hidden]"
         >
-          <Sparkles className="size-10" aria-hidden="true" />
+          <img src={sparkleArt} alt="" aria-hidden="true" width={44} height={44} draggable={false} className="size-11" />
           <span className="text-3xl font-bold tracking-widest">聊點什麼</span>
           <span className="rounded-full bg-white/20 px-4 py-1.5 text-sm font-medium">點一下翻牌</span>
         </button>
@@ -109,7 +110,7 @@ function SwipeCard({ card, revealed, delegateActive, exitDirection, onReveal, on
                 功能卡
               </span>
             ) : (
-              <DepthLamps depth={card.depth} />
+              <DepthStars depth={card.depth} />
             )}
             <span className={`text-xs font-medium ${isWildcard ? 'text-paper/70' : 'text-muted'}`}>
               #{card.topic}

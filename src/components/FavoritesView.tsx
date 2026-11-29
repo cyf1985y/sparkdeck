@@ -3,7 +3,7 @@ import emptyFavorites from '../assets/art/empty-favorites.webp';
 import { allCards } from '../data/cards';
 import { useLibraryStore } from '../store/useLibraryStore';
 import type { Card } from '../types';
-import { btnGhost, DepthLamps, PageHeader } from './ui';
+import { btnGhost, DepthStars, PageHeader } from './ui';
 
 export function FavoritesView({ onBack }: { onBack: () => void }) {
   const favorites = useLibraryStore((s) => s.favoriteCardIds);
@@ -25,7 +25,7 @@ export function FavoritesView({ onBack }: { onBack: () => void }) {
           {cards.map((card) => (
             <li key={card.id} className="rounded-2xl bg-card p-4 ring-1 ring-line">
               <div className="flex items-center justify-between">
-                <DepthLamps depth={card.depth} />
+                <DepthStars depth={card.depth} />
                 <span className="text-xs font-medium text-muted">#{card.topic}</span>
               </div>
               <p className="mt-2 font-bold leading-relaxed">{card.prompt}</p>

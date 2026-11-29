@@ -7,7 +7,7 @@ import { exportJson, MAX_PROMPT_LENGTH, parseImportText, shareUrl } from '../lib
 import { useLibraryStore } from '../store/useLibraryStore';
 import { TOPIC_TAGS } from '../types';
 import type { DepthLevel, TopicTag } from '../types';
-import { btnGhost, btnPrimary, btnSecondary, ConfirmDialog, DepthLamps, fieldClass, PageHeader } from './ui';
+import { btnGhost, btnPrimary, btnSecondary, ConfirmDialog, DepthStars, fieldClass, PageHeader } from './ui';
 
 const emptyForm = { prompt: '', depth: 1 as DepthLevel, topic: '生活趣味' as TopicTag, followUps: ['', ''] };
 
@@ -234,7 +234,7 @@ export function CustomDeckView({ onBack, notice }: { onBack: () => void; notice?
               {cards.map((card) => (
                 <li key={card.id} className="rounded-2xl bg-card p-4 ring-1 ring-line">
                   <div className="flex items-center justify-between">
-                    <DepthLamps depth={card.depth} />
+                    <DepthStars depth={card.depth} />
                     <span className="text-xs font-medium text-muted">#{card.topic}</span>
                   </div>
                   <p className="mt-2 font-bold leading-relaxed">{card.prompt}</p>

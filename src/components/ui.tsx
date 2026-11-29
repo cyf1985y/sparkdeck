@@ -1,4 +1,4 @@
-import { Check, ChevronLeft, X } from 'lucide-react';
+import { Check, ChevronLeft, Star, X } from 'lucide-react';
 import { useEffect, useId, useRef } from 'react';
 import type { ReactNode } from 'react';
 import { DEPTH_COLOR, DEPTH_LABEL } from '../data/decks';
@@ -35,18 +35,26 @@ export function CheckCircle({ on, className = '' }: { on: boolean; className?: s
   );
 }
 
-/** 深度指示燈：亮到目前等級。 */
-export function DepthLamps({ depth, showLabel = true }: { depth: DepthLevel; showLabel?: boolean }) {
+/** 深度星等：三顆星，亮到目前等級（★☆☆、★★☆、★★★）。 */
+export function DepthStars({ depth, showLabel = true }: { depth: DepthLevel; showLabel?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-1.5" aria-label={`深度 Lv.${depth} ${DEPTH_LABEL[depth]}`}>
-      <span className="flex gap-1" aria-hidden="true">
-        {([1, 2, 3] as DepthLevel[]).map((lv) => (
-          <span
-            key={lv}
-            className="size-2.5 rounded-full"
-            style={{ background: lv <= depth ? DEPTH_COLOR[depth] : 'var(--color-line)' }}
-          />
-        ))}
+    <span role="img" className="inline-flex items-center gap-1.5" aria-label={`深度 Lv.${depth} ${DEPTH_LABEL[depth]}`}>
+      <span className="flex gap-0.5" aria-hidden="true">
+        {([1, 2, 3] as DepthLevel[]).map((lv) => {
+          const lit = lv <= depth;
+          return (
+            <Star
+              key={lv}
+              className="size-3.5"
+              strokeWidth={2.25}
+              data-lit={lit}
+              style={{
+                color: lit ? DEPTH_COLOR[depth] : 'var(--color-line)',
+                fill: lit ? DEPTH_COLOR[depth] : 'transparent',
+              }}
+            />
+          );
+        })}
       </span>
       {showLabel && (
         <span className="text-xs font-bold" style={{ color: DEPTH_COLOR[depth] }} aria-hidden="true">
