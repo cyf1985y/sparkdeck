@@ -1,0 +1,51 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
+  --color-paper: #f6efe4;
+  --color-card: #fffdf8;
+  --color-ink: #2a2320;
+  --color-muted: #6f6258;
+  --color-line: #e4d9c8;
+  --color-spark: #c8401b;
+  --color-spark-soft: #fbe6dc;
+  --color-lv1: #d99a12;
+  --color-lv2: #e06a26;
+  --color-lv3: #bf3050;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+
+button,
+[role='button'] {
+  touch-action: manipulation;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-spark);
+  outline-offset: 2px;
+}
+
+.card-back {
+  background:
+    radial-gradient(circle at 20% 15%, rgb(255 255 255 / 0.22) 0 2px, transparent 3px) 0 0 / 44px 44px,
+    radial-gradient(circle at 70% 60%, rgb(255 255 255 / 0.14) 0 3px, transparent 4px) 0 0 / 66px 66px,
+    linear-gradient(150deg, #e2572c 0%, #c8401b 55%, #a8320f 100%);
+}
