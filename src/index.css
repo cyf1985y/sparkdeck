@@ -13,6 +13,8 @@
   --color-setup-selected: #fff1ec;
   /* 設定頁小字用的橘紅：spark 在紙色上只有 4.37:1，這個色達 5.8:1。 */
   --color-setup-accent-text: #a8320f;
+  /* 寬螢幕時卡片外圍的底色，比紙色深一階，讓置中的 App 卡片浮出來。 */
+  --color-paper-wide: #e9dfcf;
   --color-lv1: #d99a12;
   --color-lv2: #e06a26;
   --color-lv3: #bf3050;

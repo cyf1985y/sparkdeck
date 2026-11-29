@@ -1,4 +1,5 @@
 import {
+  ArrowUp,
   Check,
   ChevronRight,
   Eye,
@@ -211,6 +212,17 @@ export function GameSetup() {
     setUndo(null);
   };
 
+  const appliedPreset = PRESETS.find((p) => matchesPreset(p, settings, selected));
+  const selectedNames = selected.map((id) => deckMeta(id).name);
+  const deckGroupRef = useRef<HTMLDivElement>(null);
+
+  /** 還沒選場合時，底部按鈕帶使用者回到場合區並聚焦第一個膠囊。 */
+  const goToDecks = () => {
+    const group = deckGroupRef.current;
+    group?.scrollIntoView?.({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    group?.querySelector('button')?.focus({ preventScroll: true });
+  };
+
   const resumable = session?.phase === 'playing';
   const statusText =
     selected.length === 0 ? '先選一個場合' : count === 0 ? '這個組合沒有題目' : `共 ${count} 題`;
@@ -283,6 +295,17 @@ export function GameSetup() {
               套用後場合改為：{p.decks.map((id) => deckMeta(id).name).join('、')}
             </span>
           ))}
+          {/* 目前設定剛好等於某個組合時，明確說出套用了什麼；手動改動後就消失。 */}
+          <p data-testid="setup-preset-applied" className="mt-2 min-h-5 text-xs text-setup-accent-text">
+            {appliedPreset && (
+              <>
+                <Check className="mr-1 inline size-3.5 align-[-2px]" strokeWidth={3} aria-hidden="true" />
+                已套用「{appliedPreset.name}」：
+                {appliedPreset.decks.map((id) => deckMeta(id).name).join(' + ')}・
+                {SETUP_DEPTH_OPTIONS.find((o) => o.id === appliedPreset.settings.depthMode)?.short}
+              </>
+            )}
+          </p>
         </section>
 
         <section aria-labelledby="setup-decks">
@@ -293,8 +316,22 @@ export function GameSetup() {
             <span id="setup-deck-limit-hint" className="text-xs text-muted">
               最多 {MAX_SELECTED_DECKS} 個
             </span>
+            <span
+              data-testid="setup-deck-counter"
+              aria-hidden="true"
+              className={`ml-auto rounded-full px-2 py-0.5 text-xs font-bold tabular-nums ${
+                atDeckLimit ? 'bg-spark text-white' : 'bg-line/70 text-muted'
+              }`}
+            >
+              已選 {selected.length}/{MAX_SELECTED_DECKS}
+            </span>
           </div>
-          <div className="grid grid-cols-2 gap-2 min-[360px]:grid-cols-3" role="group" aria-labelledby="setup-decks">
+          <div
+            ref={deckGroupRef}
+            className="grid grid-cols-2 gap-2 min-[360px]:grid-cols-3"
+            role="group"
+            aria-labelledby="setup-decks"
+          >
             {decks.map((deck) => {
               const on = selected.includes(deck.id);
               const blocked = !on && atDeckLimit;
@@ -307,9 +344,14 @@ export function GameSetup() {
                   aria-describedby={blocked ? 'setup-deck-limit-hint' : undefined}
                   onClick={() => toggleDeck(deck.id)}
                   // 邊框固定 2px，選中只換顏色；勾選徽章絕對定位，不佔寬度，選取前後不換列。
+                  // 選滿時其餘膠囊改虛線邊框、淡底，一眼看出「現在點不了」。
                   className={`relative flex min-h-11 min-w-0 items-center justify-center gap-1 rounded-full border-2 px-2 text-sm transition active:scale-[0.98] ${
-                    on ? 'border-spark bg-setup-selected font-bold' : 'border-line bg-card'
-                  } ${blocked ? 'text-muted' : ''}`}
+                    on
+                      ? 'border-spark bg-setup-selected font-bold'
+                      : blocked
+                        ? 'border-dashed border-line bg-paper text-muted'
+                        : 'border-line bg-card'
+                  }`}
                 >
                   <img
                     src={deck.icon}
@@ -322,18 +364,33 @@ export function GameSetup() {
                   />
                   <span className="min-w-0 truncate whitespace-nowrap">{deck.name}</span>
                   {on && (
-                    <span
+                    // 選中（含套用組合）時勾勾彈出一下，讓人看到「真的幫你選好了」。
+                    <motion.span
                       aria-hidden="true"
                       data-testid="deck-check"
+                      initial={reduceMotion ? false : { scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ type: 'spring', stiffness: 600, damping: 16 }}
                       className="absolute -top-1.5 -right-1 flex size-4 items-center justify-center rounded-full bg-spark text-white ring-2 ring-paper"
                     >
                       <Check className="size-3" strokeWidth={3.5} />
-                    </span>
+                    </motion.span>
                   )}
                 </button>
               );
             })}
           </div>
+          {/* 看得到的已選清單；點到第三個時同一行改成提醒。 */}
+          <p
+            data-testid="setup-deck-selection"
+            aria-hidden="true"
+            className={`mt-2 min-h-5 text-xs ${deckLimitMessage ? 'font-bold text-setup-accent-text' : 'text-muted'}`}
+          >
+            {deckLimitMessage ||
+              (selected.length === 0
+                ? '還沒選，點一個開始'
+                : `已選：${selectedNames.join('、')}${atDeckLimit ? '（已滿，要換請先取消一個）' : ''}`)}
+          </p>
           <p id="setup-deck-limit-status" role="status" className="sr-only">
             {deckLimitMessage}
           </p>
@@ -362,9 +419,19 @@ export function GameSetup() {
               );
             })}
           </div>
-          <p id="setup-depth-hint" className="mt-1.5 min-h-5 text-xs text-muted">
-            {depthOption?.hint ?? ''}
-          </p>
+          {/* 說明放在選中那一格的正下方，帶小三角指回去，歸屬一目了然。 */}
+          <div className="mt-1 grid min-h-6 grid-cols-3 px-1" aria-hidden={!depthOption || undefined}>
+            {depthOption && (
+              <p
+                id="setup-depth-hint"
+                data-testid="setup-depth-hint"
+                className="relative justify-self-center pt-1.5 text-[13px] font-medium whitespace-nowrap text-setup-accent-text before:absolute before:top-0 before:left-1/2 before:-translate-x-1/2 before:border-x-[5px] before:border-b-[5px] before:border-x-transparent before:border-b-current before:content-['']"
+                style={{ gridColumnStart: SETUP_DEPTH_OPTIONS.indexOf(depthOption) + 1 }}
+              >
+                {depthOption.hint}
+              </p>
+            )}
+          </div>
         </section>
 
         <section>
@@ -600,6 +667,22 @@ export function GameSetup() {
       </div>
 
       <div className="relative border-t border-line bg-paper px-5 pt-3" data-testid="setup-start-bar">
+        {selected.length === 0 ? (
+          // 還沒選場合：不是灰掉的停用鈕，而是虛線引導鈕，點了帶回場合區。
+          <button
+            type="button"
+            data-testid="setup-start-empty"
+            aria-describedby="setup-start-empty-hint"
+            className="inline-flex min-h-13 w-full items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-spark bg-card px-5 text-base font-bold text-setup-accent-text transition active:scale-[0.98]"
+            onClick={goToDecks}
+          >
+            <ArrowUp className="size-5" aria-hidden="true" />
+            先選一個場合
+            <span id="setup-start-empty-hint" className="sr-only">
+              ，按下會回到場合選項
+            </span>
+          </button>
+        ) : (
         <button
           type="button"
           className={`${btnPrimary} w-full`}
@@ -610,9 +693,7 @@ export function GameSetup() {
           }}
         >
           <Play className="size-5" aria-hidden="true" />
-          {selected.length === 0 ? (
-            '先選一個場合'
-          ) : count === 0 ? (
+          {count === 0 ? (
             '這個組合沒有題目'
           ) : (
             <>
@@ -626,6 +707,7 @@ export function GameSetup() {
             </>
           )}
         </button>
+        )}
         <p id="setup-count-status" role="status" className="sr-only">
           {statusText}
         </p>

@@ -121,6 +121,16 @@ describe('GameSetup presets', () => {
     await user.click(screen.getByRole('button', { name: '輕鬆' }));
     expect(pressed('破冰暖身，輕鬆聊')).toBe('true');
   });
+
+  it('says which preset is applied and drops it after a manual change', async () => {
+    const user = userEvent.setup();
+    render(<GameSetup />);
+    const applied = () => screen.getByTestId('setup-preset-applied').textContent;
+    await user.click(deck('破冰暖身，輕鬆聊'));
+    expect(applied()).toBe('已套用「破冰暖身」：初識破冰 + 職場同事・輕鬆');
+    await user.click(screen.getByRole('button', { name: '深聊' }));
+    expect(applied()).toBe('');
+  });
 });
 
 describe('GameSetup deck limit', () => {
@@ -157,6 +167,25 @@ describe('GameSetup deck limit', () => {
     await user.keyboard(' ');
     expect(draft().selectedDecks).toEqual(['freshmen', 'friends']);
     expect(pressed('曖昧升溫')).toBe('false');
+  });
+
+  it('shows the selected decks, a 2/2 counter and a visible limit message', async () => {
+    const user = userEvent.setup();
+    render(<GameSetup />);
+    const selection = () => screen.getByTestId('setup-deck-selection').textContent;
+    const counter = () => screen.getByTestId('setup-deck-counter').textContent;
+    await user.click(deck('初識破冰'));
+    expect(counter()).toBe('已選 2/2');
+    expect(selection()).toBe('已選：好友深聊、初識破冰（已滿，要換請先取消一個）');
+    expect(deck('曖昧升溫').className).toContain('border-dashed');
+    await user.click(deck('曖昧升溫'));
+    expect(selection()).toBe('已選 2 個，先取消一個');
+    await user.click(deck('好友深聊'));
+    expect(counter()).toBe('已選 1/2');
+    expect(selection()).toBe('已選：初識破冰');
+    expect(deck('曖昧升溫').className).not.toContain('border-dashed');
+    await user.click(deck('初識破冰'));
+    expect(selection()).toBe('還沒選，點一個開始');
   });
 
   it('clears the limit message when a preset is applied', async () => {
@@ -422,9 +451,14 @@ describe('GameSetup start button and count', () => {
     await user.click(deck('職場同事'));
     await user.click(deck('好友深聊'));
     expect(countStatus()).toBe('先選一個場合');
-    expect(start().textContent).toBe('先選一個場合');
-    expect(start().hasAttribute('disabled')).toBe(true);
+    expect(start().textContent).toContain('先選一個場合');
+    expect(start().hasAttribute('disabled')).toBe(false);
+    expect(start()).toBe(screen.getByTestId('setup-start-empty'));
     expect(screen.queryByTestId('setup-count-badge')).toBeNull();
+    // 引導鈕把焦點帶回第一個場合膠囊，而且不會開局。
+    await user.click(start());
+    expect(document.activeElement).toBe(deck('初識破冰'));
+    expect(useGameStore.getState().session).toBeNull();
   });
 
   it('disables the button when the combination has no questions', async () => {

@@ -41,7 +41,9 @@ export default function App() {
   const canImport = !!pendingImport && pendingImport.cards.length > 0;
 
   return (
-    <div className="mx-auto flex h-dvh max-w-md flex-col pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))]">
+    // 寬螢幕（≥640px）時收成置中的手機寬卡片，避免內容在大畫面上散開、視線跳動。
+    <div className="sm:flex sm:h-dvh sm:items-center sm:justify-center sm:bg-paper-wide sm:p-4">
+    <div className="mx-auto flex h-dvh w-full max-w-md flex-col pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] sm:h-full sm:max-h-[860px] sm:overflow-hidden sm:rounded-[28px] sm:border sm:border-line sm:bg-paper sm:pt-4 sm:pb-4 sm:shadow-xl">
       <main className="min-h-0 flex-1">
         {current === 'setup' && <GameSetup />}
         {current === 'game' && session && <GameScreen session={session} />}
@@ -75,6 +77,7 @@ export default function App() {
           setPendingImport(null);
         }}
       />
+    </div>
     </div>
   );
 }
