@@ -357,10 +357,11 @@ export function GameSetup() {
                     src={deck.icon}
                     alt=""
                     aria-hidden="true"
-                    width={18}
-                    height={18}
+                    width={24}
+                    height={24}
                     draggable={false}
-                    className={`size-[18px] shrink-0 ${blocked ? 'opacity-60' : ''}`}
+                    // 水彩圖示在 18px 糊成色塊，24px 才認得出；375px 下牌組名稱不會被截斷。
+                    className={`size-6 shrink-0 ${blocked ? 'opacity-60' : ''}`}
                   />
                   <span className="min-w-0 truncate whitespace-nowrap">{deck.name}</span>
                   {on && (
