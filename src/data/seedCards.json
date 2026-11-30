@@ -1,716 +1,2510 @@
 [
   {
-    "id": "card-001",
-    "deckIds": ["freshmen", "friends"],
+    "id": "n-001",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "workplace"
+    ],
     "depth": 1,
     "topic": "生活趣味",
     "type": "question",
-    "prompt": "如果新朋友只能靠觀察你的書包或房間角落來認識你，他會發現什麼意想不到的細節？",
+    "format": "pick",
+    "prompt": "早餐派：甜的還是鹹的？",
     "followUpPrompts": [
-      "這個習慣是從什麼時候開始的？",
-      "曾經有人因為這個細節誤會過你嗎？"
+      "哪一道讓你站這邊？"
     ]
   },
   {
-    "id": "card-002",
-    "deckIds": ["freshmen"],
+    "id": "n-002",
+    "deckIds": [
+      "freshmen",
+      "friends"
+    ],
     "depth": 1,
     "topic": "生活趣味",
     "type": "question",
-    "prompt": "大學四年裡，你最想完成一件「就算被說很廢也想試試看」的事是什麼？",
+    "format": "guess",
+    "prompt": "誰最可能為了宵夜半夜出門？",
     "followUpPrompts": [
-      "目前最大的阻礙是時間、金錢還是找不到伴？",
-      "這件事如果找現場的人一起做，你覺得誰最適合？"
+      "被指的人今晚會買什麼？"
     ]
   },
   {
-    "id": "card-003",
-    "deckIds": ["freshmen", "workplace"],
+    "id": "n-004",
+    "deckIds": [
+      "couples"
+    ],
     "depth": 1,
-    "topic": "人際關係",
-    "type": "question",
-    "prompt": "剛進一個新群體時，你通常是「主動找人搭話型」、「觀察一陣子再出手型」還是「等人來認領型」？",
-    "followUpPrompts": [
-      "有沒有哪次被認領或主動搭話，後來變成超好朋友的經驗？",
-      "你最容易被什麼特質的人吸引而想主動認識？"
-    ]
-  },
-  {
-    "id": "card-004",
-    "deckIds": ["freshmen", "friends"],
-    "depth": 1,
-    "topic": "生活趣味",
-    "type": "question",
-    "prompt": "你手機裡最常打開、但卻最不想被別人看到使用時數的 App 是哪一個？",
-    "followUpPrompts": [
-      "你通常都在一天當中的什麼時候滑它？",
-      "如果這個 App 明天突然下架，你的生活會發生什麼變化？"
-    ]
-  },
-  {
-    "id": "card-005",
-    "deckIds": ["freshmen"],
-    "depth": 1,
-    "topic": "生活趣味",
-    "type": "question",
-    "prompt": "離家生活或開始自己住之後，你發現自己對「生活品質」最不能妥協的一件事是什麼？",
-    "followUpPrompts": [
-      "曾經遇過在這個點上跟你完全相反的室友或家人嗎？",
-      "為了解決這件事，你花過最貴的一筆錢是什麼？"
-    ]
-  },
-  {
-    "id": "card-006",
-    "deckIds": ["friends", "workplace"],
-    "depth": 1,
-    "topic": "生活趣味",
-    "type": "question",
-    "prompt": "如果明天突然多出一天完全屬於自己的帶薪假，而且規定不能在家睡覺或滑手機，你會去哪裡？",
-    "followUpPrompts": [
-      "你上次一個人這樣度過一整天是什麼時候？",
-      "那裡有什麼東西是你每次去都一定會吃或做的？"
-    ]
-  },
-  {
-    "id": "card-007",
-    "deckIds": ["freshmen", "friends", "couples"],
-    "depth": 1,
-    "topic": "生活趣味",
-    "type": "question",
-    "prompt": "你買過最衝動、但事後回想起來卻覺得「買得超值得」的東西是什麼？",
-    "followUpPrompts": [
-      "它現在還服役中嗎，還是已經變成裝飾品？",
-      "那次購買是為了犒賞自己，還是純粹被演算法燒到？"
-    ]
-  },
-  {
-    "id": "card-008",
-    "deckIds": ["parents", "friends"],
-    "depth": 1,
-    "topic": "生活趣味",
-    "type": "question",
-    "prompt": "小時候你曾深信不疑、直到長大才發現「原來根本不是這樣」的荒謬冷知識或大人騙局是什麼？",
-    "followUpPrompts": [
-      "當初是誰騙你的？",
-      "你是怎麼發現真相的，當下有崩潰嗎？"
-    ]
-  },
-  {
-    "id": "card-009",
-    "deckIds": ["parents"],
-    "depth": 1,
-    "topic": "家庭",
-    "type": "question",
-    "prompt": "成為家長之後，你做過最「連自己以前都沒想到我會變成這樣」的一件事是什麼？",
-    "followUpPrompts": [
-      "身邊的朋友看到你這樣，有嚇一跳嗎？",
-      "如果讓十年前的自己看到這個畫面，他會說什麼？"
-    ]
-  },
-  {
-    "id": "card-010",
-    "deckIds": ["parents"],
-    "depth": 1,
-    "topic": "面對方法",
-    "type": "question",
-    "prompt": "當小孩情緒大爆發、你也快失去耐心的時候，你最常用的「現場急救降溫法」是什麼？",
-    "followUpPrompts": [
-      "這招對小孩現在的年紀還有效嗎？",
-      "通常是誰比較快冷靜下來，你還是小孩？"
-    ]
-  },
-  {
-    "id": "card-011",
-    "deckIds": ["workplace"],
-    "depth": 1,
-    "topic": "生活趣味",
-    "type": "question",
-    "prompt": "如果可以把你每天工作或讀書的狀態比喻成一種飲料（或手搖飲配料），你覺得自己比較像哪一種？",
-    "followUpPrompts": [
-      "是早上的你跟下午的你會變成不同飲料嗎？",
-      "通常需要什麼條件，才會讓你進入最佳狀態？"
-    ]
-  },
-  {
-    "id": "card-012",
-    "deckIds": ["workplace", "freshmen"],
-    "depth": 1,
-    "topic": "人際關係",
-    "type": "question",
-    "prompt": "你有沒有一個「看起來很正經，其實私下反差很大」的興趣或怪癖？",
-    "followUpPrompts": [
-      "這個反差通常要認識你多久才會被發現？",
-      "在場有人已經猜到或看過這一面了嗎？"
-    ]
-  },
-  {
-    "id": "card-013",
-    "deckIds": ["couples", "friends"],
-    "depth": 1,
-    "topic": "生活趣味",
-    "type": "question",
-    "prompt": "對你來說，一場「100 分的約會或朋友聚會」絕對不能缺少的元素是什麼？",
-    "followUpPrompts": [
-      "你比較在意行程豐富，還是單純有地方可以舒服聊天？",
-      "有沒有哪一次聚會雖然完全照計畫走，卻讓你覺得超無聊？"
-    ]
-  },
-  {
-    "id": "card-014",
-    "deckIds": ["freshmen", "friends", "workplace"],
-    "depth": 1,
-    "topic": "生活趣味",
-    "type": "question",
-    "prompt": "如果必須立刻把你的人生經歷拍成一部電影，你會幫這部片取什麼片名？",
-    "followUpPrompts": [
-      "這部電影會是什麼類型（喜劇、公路片、懸疑還是紀錄片）？",
-      "片尾彩蛋會放什麼畫面？"
-    ]
-  },
-  {
-    "id": "card-015",
-    "deckIds": ["parents", "friends"],
-    "depth": 1,
-    "topic": "生活趣味",
-    "type": "question",
-    "prompt": "你心目中的「終極療癒食物（Comfort Food）」是什麼？一定要在什麼情況下吃才對味？",
-    "followUpPrompts": [
-      "你有特別執著的吃法或固定要買的店家嗎？",
-      "這道食物跟你的某段回憶有關嗎？"
-    ]
-  },
-  {
-    "id": "card-016",
-    "deckIds": ["freshmen", "friends", "workplace"],
-    "depth": 2,
-    "topic": "面對方法",
-    "type": "question",
-    "prompt": "當生活、課業或工作壓力大到快爆炸時，你第一件會做來「救自己」的小事是什麼？",
-    "followUpPrompts": [
-      "通常身邊的人怎麼看得出來你正處於低潮？",
-      "這時候你希望別人來關心你，還是先讓你安靜一下？"
-    ]
-  },
-  {
-    "id": "card-017",
-    "deckIds": ["friends", "freshmen"],
-    "depth": 2,
-    "topic": "面對方法",
-    "type": "question",
-    "prompt": "回想一次你曾經做錯決定或搞砸某件事的經驗，當時是什麼念頭或誰拉了你一把，讓你走出來？",
-    "followUpPrompts": [
-      "如果現在遇到類似狀況，你的處理方式會跟當時不一樣嗎？",
-      "事後回頭看，這件事有沒有反而帶給你意想不到的收穫？"
-    ]
-  },
-  {
-    "id": "card-018",
-    "deckIds": ["friends", "workplace"],
-    "depth": 2,
-    "topic": "人生觀",
-    "type": "question",
-    "prompt": "過去這一年，有沒有哪個觀念是你曾經深信不疑、但最近卻默默改觀的？",
-    "followUpPrompts": [
-      "是什麼事件或哪個人的話讓你開始動搖？",
-      "這個轉變讓你現在過得比較輕鬆，還是更有方向？"
-    ]
-  },
-  {
-    "id": "card-019",
-    "deckIds": ["freshmen", "friends"],
-    "depth": 2,
-    "topic": "人際關係",
-    "type": "question",
-    "prompt": "在你的標準裡，什麼樣的特質或瞬間會讓你確定「這個人可以當一輩子的朋友」？",
-    "followUpPrompts": [
-      "反過來說，什麼行為會讓你默默把一個人從核心圈移出去？",
-      "你覺得自己也具備這個特質嗎？"
-    ]
-  },
-  {
-    "id": "card-020",
-    "deckIds": ["workplace", "freshmen"],
-    "depth": 2,
-    "topic": "面對方法",
-    "type": "question",
-    "prompt": "在團隊合作中遇到意見完全相反的夥伴時，你通常會怎麼處理？是硬碰硬講道理，還是先退一步找折衷？",
-    "followUpPrompts": [
-      "你最害怕遇到哪一種溝通類型的隊友？",
-      "有沒有哪次吵完架反而變得很有默契的經驗？"
-    ]
-  },
-  {
-    "id": "card-021",
-    "deckIds": ["friends", "couples"],
-    "depth": 2,
     "topic": "感情處理",
     "type": "question",
-    "prompt": "當你發現自己跟很在乎的人「漸行漸遠」時，你通常會主動伸手拉住對方，還是順其自然讓它淡掉？",
+    "format": "pick",
+    "prompt": "第一次約會：散步還是看電影？",
     "followUpPrompts": [
-      "你有沒有曾經後悔過當時沒有多做一點什麼？",
-      "如果是對方突然疏遠你，你會直接問出口嗎？"
+      "哪個地方最想一起去？"
     ]
   },
   {
-    "id": "card-022",
-    "deckIds": ["freshmen", "friends"],
-    "depth": 2,
-    "topic": "人生觀",
-    "type": "question",
-    "prompt": "你曾經做過最「不計後果」或「跳脫大家對你的期待」的決定是什麼？",
-    "followUpPrompts": [
-      "當時身邊反對聲音最大的人是誰？",
-      "如果時間倒轉重來一次，你還會做同樣的選擇嗎？"
-    ]
-  },
-  {
-    "id": "card-023",
-    "deckIds": ["parents"],
-    "depth": 2,
-    "topic": "家庭",
-    "type": "question",
-    "prompt": "成為父母之後，你發現自己最常在不知不覺中「說出小時候爸媽對你說過的話」是哪一句？",
-    "followUpPrompts": [
-      "每次講出口的當下，你自己心裡是什麼感覺？",
-      "小時候聽到這句話時，你最真實的心情是什麼？"
-    ]
-  },
-  {
-    "id": "card-024",
-    "deckIds": ["parents", "couples"],
-    "depth": 2,
-    "topic": "家庭",
-    "type": "question",
-    "prompt": "在家庭與日常分工裡，哪一件看似微小的小事，其實最容易讓你內心累積委屈或覺得沒被看見？",
-    "followUpPrompts": [
-      "你通常會直接講出來，還是悶在心裡等對方發現？",
-      "對方做什麼小舉動會讓你瞬間覺得「好啦，被療癒到了」？"
-    ]
-  },
-  {
-    "id": "card-025",
-    "deckIds": ["couples", "friends"],
-    "depth": 2,
-    "topic": "感情處理",
-    "type": "question",
-    "prompt": "你比較容易被「跟自己性格很像」的人吸引，還是「完全互補、擁有你沒有的特質」的人？",
-    "followUpPrompts": [
-      "實際相處下來，這種特質有沒有反而變成磨合的點？",
-      "你覺得自己在關係裡最常扮演什麼角色？"
-    ]
-  },
-  {
-    "id": "card-026",
-    "deckIds": ["workplace", "friends"],
-    "depth": 2,
-    "topic": "人生觀",
-    "type": "question",
-    "prompt": "對現在的你來說，「成功」或「過得好」最重要的三個指標是什麼？（不能只說有錢！）",
-    "followUpPrompts": [
-      "這三個指標跟五年前的你相比，有什麼改變？",
-      "目前哪一個指標是你覺得自己已經快達成的？"
-    ]
-  },
-  {
-    "id": "card-027",
-    "deckIds": ["freshmen", "friends"],
-    "depth": 2,
-    "topic": "面對方法",
-    "type": "question",
-    "prompt": "面對「別人的無心之過」或「不公平的對待」，你通常多久能真正釋懷？你有自己一套轉念的方法嗎？",
-    "followUpPrompts": [
-      "是靠自己想通，還是找特定的人抱怨完就好了？",
-      "有沒有哪件事到現在偶爾想到還是會有點在意？"
-    ]
-  },
-  {
-    "id": "card-028",
-    "deckIds": ["couples"],
-    "depth": 2,
-    "topic": "感情處理",
-    "type": "question",
-    "prompt": "談戀愛或相處時，你最看重對方在哪一個時刻的反應？（例如：生氣時、花錢時、面對服務生時、還是遇到突發狀況時）",
-    "followUpPrompts": [
-      "你曾因為看見某個小細節而瞬間心動或瞬間冷掉嗎？",
-      "你自己最希望對方看見你哪一面的優點？"
-    ]
-  },
-  {
-    "id": "card-029",
-    "deckIds": ["freshmen", "workplace"],
-    "depth": 2,
-    "topic": "面對方法",
-    "type": "question",
-    "prompt": "當你同時要應付好幾件重要事情、覺得自己能力不夠時，你通常怎麼排優先順序，或怎麼向人求救？",
-    "followUpPrompts": [
-      "你屬於「很容易開口求救型」還是「撐到最後一刻型」？",
-      "為什麼會有這樣的習慣？"
-    ]
-  },
-  {
-    "id": "card-030",
-    "deckIds": ["parents", "friends"],
-    "depth": 2,
-    "topic": "人生觀",
-    "type": "question",
-    "prompt": "你覺得大人世界裡最難學會、但一旦學會就海闊天空的一件事是什麼？",
-    "followUpPrompts": [
-      "你是透過什麼事件才真正學會這件事的？",
-      "如果能把這個領悟送給十年前的自己，你會怎麼跟他說？"
-    ]
-  },
-  {
-    "id": "card-031",
-    "deckIds": ["friends", "couples"],
-    "depth": 2,
-    "topic": "人際關係",
-    "type": "question",
-    "prompt": "身邊的人最常對你產生什麼「第一印象的誤會」？認識久了之後他們通常怎麼改觀？",
-    "followUpPrompts": [
-      "在場有人一開始也這樣誤會過你嗎？",
-      "你會刻意去打破這個第一印象，還是覺得隨緣就好？"
-    ]
-  },
-  {
-    "id": "card-032",
-    "deckIds": ["workplace"],
-    "depth": 2,
-    "topic": "人際關係",
-    "type": "question",
-    "prompt": "在工作或學習環境中，別人用什麼方式稱讚或肯定你，會讓你覺得「這個人真的懂我」？",
-    "followUpPrompts": [
-      "你有遇過哪個主管、老師或夥伴的回饋讓你記到現在？",
-      "你自己平常擅長直接稱讚別人嗎？"
-    ]
-  },
-  {
-    "id": "card-033",
-    "deckIds": ["freshmen", "friends"],
-    "depth": 2,
+    "id": "n-005",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 1,
     "topic": "生活趣味",
     "type": "question",
-    "prompt": "你這輩子收過「最懂你」或「背後故事讓你最感動」的一份禮物是什麼？",
+    "format": "pick",
+    "prompt": "午休：趴著睡還是出去走走？",
     "followUpPrompts": [
-      "送你禮物的人現在還有聯絡嗎？",
-      "你平常是喜歡送實用派禮物，還是驚喜派禮物的人？"
+      "什麼天氣會讓你換邊？"
     ]
   },
   {
-    "id": "card-034",
-    "deckIds": ["parents"],
-    "depth": 2,
-    "topic": "家庭",
+    "id": "n-006",
+    "deckIds": [
+      "freshmen",
+      "friends"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
     "type": "question",
-    "prompt": "在孩子的成長過程中，你最希望幫他守住的「一個性格特質」是什麼（即使這特質在社會上可能有點吃虧）？",
+    "format": "guess",
+    "prompt": "猜右邊的人吃薯條沾什麼？",
     "followUpPrompts": [
-      "你自己小時候有這個特質嗎，後來發生了什麼事？",
-      "你打算怎麼在日常生活中保護或培養這個特質？"
+      "本人公布最愛的吃法吧！"
     ]
   },
   {
-    "id": "card-035",
-    "deckIds": ["couples", "friends"],
-    "depth": 2,
-    "topic": "面對方法",
+    "id": "n-007",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
     "type": "question",
-    "prompt": "當你對某個重要的人感到「非常失望」但又不想徹底斷聯時，你會怎麼消化這個落差？",
+    "format": "pick",
+    "prompt": "KTV 裡你是搶麥型還是觀眾型？",
     "followUpPrompts": [
-      "你會調整自己對他的期待值，還是會把話攤開來講？",
-      "經過這種事之後，你們的關係能回到原本的樣子嗎？"
+      "哪首歌會讓你改選？"
     ]
   },
   {
-    "id": "card-036",
-    "deckIds": ["friends", "parents", "couples"],
-    "depth": 3,
-    "topic": "家庭",
+    "id": "n-008",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
     "type": "question",
-    "prompt": "你覺得自己現在的性格或習慣裡，最像爸爸或媽媽的地方是什麼？你喜歡這個部分嗎？",
+    "format": "guess",
+    "prompt": "猜右邊家長的包包裡最意外的東西。",
     "followUpPrompts": [
-      "如果是你比較不喜歡的部分，你有試著調整過嗎？",
-      "你有發現隨著年紀增長，自己越來越像他們了嗎？"
+      "這東西在包包裡待多久了？"
     ]
   },
   {
-    "id": "card-037",
-    "deckIds": ["friends", "parents", "freshmen"],
-    "depth": 3,
-    "topic": "家庭",
-    "type": "question",
-    "prompt": "長大之後，你曾對原生家庭的哪一個規則或相處模式有過「原來不是每個家庭都這樣」的衝擊？",
-    "followUpPrompts": [
-      "如果未來換你組建家庭（或現在已經有了），你會保留哪個傳統、又會改掉哪個？",
-      "這個衝擊有沒有改變你看待自己父母的方式？"
-    ]
-  },
-  {
-    "id": "card-038",
-    "deckIds": ["couples", "friends"],
-    "depth": 3,
+    "id": "n-009",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 1,
     "topic": "感情處理",
     "type": "question",
-    "prompt": "在親密關係或重要友情中發生衝突時，你傾向「當下立刻講清楚」還是「先冷靜各自消化再談」？",
+    "format": "guess",
+    "prompt": "猜右邊的人會替你點哪杯飲料？",
     "followUpPrompts": [
-      "這套處理方式曾經吃過虧或帶來什麼好處嗎？",
-      "如果對方的節奏剛好跟你完全相反，你們怎麼協調？"
+      "他是從什麼線索選的？"
     ]
   },
   {
-    "id": "card-039",
-    "deckIds": ["couples"],
-    "depth": 3,
-    "topic": "感情處理",
+    "id": "n-011",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
     "type": "question",
-    "prompt": "你認為一段好的感情裡，最重要的是「無話不談的透明」還是「保有各自空間的默契」？",
+    "format": "picture",
+    "prompt": "哪隻貓是今天的你？",
     "followUpPrompts": [
-      "有沒有哪一次經驗讓你特別確定這個答案？",
-      "你覺得自己目前拿捏這個界線拿捏得好嗎？"
-    ]
+      "發生什麼事讓你變成這一隻？"
+    ],
+    "image": "扁平溫暖插畫風，畫面無文字。四隻貓排成四格：伸懶腰、撲毛線球、打大哈欠、攤平睡。"
   },
   {
-    "id": "card-040",
-    "deckIds": ["friends", "freshmen"],
-    "depth": 3,
-    "topic": "人生觀",
+    "id": "n-012",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
     "type": "question",
-    "prompt": "如果十年後的自己寫一封只有三句話的信給現在的你，你最希望裡面寫些什麼？",
+    "format": "rank",
+    "prompt": "吃辣你能挑戰到幾級？",
     "followUpPrompts": [
-      "為了讓十年後的自己寫得出這句話，你現在最需要改變什麼？",
-      "十年後的你，最可能會感謝現在的你做了哪個決定？"
+      "你的一級是哪種辣？"
     ]
   },
   {
-    "id": "card-041",
-    "deckIds": ["friends", "couples"],
-    "depth": 3,
-    "topic": "面對方法",
-    "type": "question",
-    "prompt": "你人生中有沒有經歷過一段「當時覺得天快塌下來，但現在回頭看卻成為重要轉折點」的時期？",
-    "followUpPrompts": [
-      "如果現在身邊有個朋友正經歷類似的事，你會跟他說什麼？",
-      "那段時期教會你最重要的一件事是什麼？"
-    ]
-  },
-  {
-    "id": "card-042",
-    "deckIds": ["friends", "parents"],
-    "depth": 3,
-    "topic": "人生觀",
-    "type": "question",
-    "prompt": "到目前為止，你人生中最遺憾「當時沒有勇氣說出口」或「沒有去嘗試」的一件事是什麼？",
-    "followUpPrompts": [
-      "如果現在還有機會補救或重來，你會去做嗎？",
-      "這份遺憾對你後來的選擇產生了什麼影響？"
-    ]
-  },
-  {
-    "id": "card-043",
-    "deckIds": ["couples", "friends"],
-    "depth": 3,
-    "topic": "感情處理",
-    "type": "question",
-    "prompt": "你在感情或親密關係中，最深層的「不安全感」通常來自哪裡？你現在知道怎麼安撫它了嗎？",
-    "followUpPrompts": [
-      "這份不安全感跟過去的哪段經歷有關嗎？",
-      "你希望伴侶或身邊的人在你不安時怎麼陪你？"
-    ]
-  },
-  {
-    "id": "card-044",
-    "deckIds": ["parents", "friends"],
-    "depth": 3,
-    "topic": "家庭",
-    "type": "question",
-    "prompt": "長大後跟父母相處，有沒有哪一個瞬間讓你突然覺得「爸媽真的老了」或「他們其實也很脆弱」？",
-    "followUpPrompts": [
-      "從那個瞬間之後，你跟他們的相處方式有改變嗎？",
-      "有什麼話是你一直想對爸媽說、卻還開不了口的？"
-    ]
-  },
-  {
-    "id": "card-045",
-    "deckIds": ["freshmen", "friends", "workplace"],
-    "depth": 3,
-    "topic": "人生觀",
-    "type": "question",
-    "prompt": "如果明天開始大家都會徹底忘記你過去所有「很丟臉或失敗的事」，你會因此變得更勇敢去做什麼？",
-    "followUpPrompts": [
-      "是什麼讓你覺得「別人的眼光」影響了你現在的選擇？",
-      "在場的人其實真的記得你那些糗事嗎？"
-    ]
-  },
-  {
-    "id": "card-046",
-    "deckIds": ["couples"],
-    "depth": 3,
-    "topic": "感情處理",
-    "type": "question",
-    "prompt": "你覺得「愛一個人」和「適合一起生活」之間，最大的差別是什麼？你現在更看重哪一邊？",
-    "followUpPrompts": [
-      "你曾經遇過很愛但真的不適合的人嗎？",
-      "在共同生活裡，哪一件事是絕對不能退讓的底線？"
-    ]
-  },
-  {
-    "id": "card-047",
-    "deckIds": ["friends", "parents"],
-    "depth": 3,
-    "topic": "面對方法",
-    "type": "question",
-    "prompt": "當你對現階段的人生感到「迷惘、不知道為什麼而忙」的時候，你怎麼幫自己找回重心？",
-    "followUpPrompts": [
-      "上一次有這種感覺是什麼時候，後來持續了多久？",
-      "你現在對自己的生活節奏滿意嗎？"
-    ]
-  },
-  {
-    "id": "card-048",
-    "deckIds": ["friends", "couples"],
-    "depth": 3,
-    "topic": "人際關係",
-    "type": "question",
-    "prompt": "你這輩子收到過最有力量的一句安慰或建議是什麼？是誰在什麼時候對你說的？",
-    "followUpPrompts": [
-      "這句話後來有沒有也被你拿去安慰過別人？",
-      "你覺得為什麼那句話當下能這麼精準地接住你？"
-    ]
-  },
-  {
-    "id": "card-049",
-    "deckIds": ["parents"],
-    "depth": 3,
-    "topic": "家庭",
-    "type": "question",
-    "prompt": "有了家庭或孩子之後，你覺得自己犧牲最大、但也因此長出最大韌性的部分是什麼？",
-    "followUpPrompts": [
-      "在忙碌照顧別人的時候，你怎麼留住「屬於自己」的空間？",
-      "你希望自己五年後的家庭生活是什麼樣子？"
-    ]
-  },
-  {
-    "id": "card-050",
-    "deckIds": ["workplace", "friends"],
-    "depth": 3,
-    "topic": "人生觀",
-    "type": "question",
-    "prompt": "如果不需要考慮任何人的評價跟收入高低，你覺得自己這輩子最想透過工作或創作留下什麼價值？",
-    "followUpPrompts": [
-      "現在做的事情跟這個理想之間，有連結嗎？",
-      "你有試過在業餘時間先做一點點相關的小嘗試嗎？"
-    ]
-  },
-  {
-    "id": "card-051",
-    "deckIds": ["freshmen", "friends", "parents", "couples", "workplace"],
+    "id": "n-014",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
     "depth": 1,
     "topic": "人際關係",
     "type": "wildcard",
-    "prompt": "【功能卡｜指定同行】抽到此卡的人唸出下一張問題卡後，必須指定現場另一位玩家「先回答」，自己再回答。",
+    "prompt": "【功能卡｜換牌加碼】抽卡者多一次換牌額度。",
+    "followUpPrompts": [],
+    "wildcardEffect": "grant_pass"
+  },
+  {
+    "id": "n-016",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 1,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "rank",
+    "prompt": "收到一句「晚安」有幾分心動？",
     "followUpPrompts": [
-      "指定完之後，可以說說為什麼你想聽他的答案！"
+      "你會怎麼回這句晚安？"
     ]
   },
   {
-    "id": "card-052",
-    "deckIds": ["freshmen", "friends", "workplace"],
+    "id": "n-018",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "幫右邊的人選一個出場音效。",
+    "followUpPrompts": [
+      "哪個動作讓你想到這個？"
+    ]
+  },
+  {
+    "id": "n-020",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 1,
+    "topic": "家庭",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種育兒神物其實根本不用買？",
+    "followUpPrompts": [
+      "你用什麼替代它？"
+    ]
+  },
+  {
+    "id": "n-021",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 1,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "替現場一人選一首約會路上的歌。",
+    "followUpPrompts": [
+      "哪一段最適合一起聽？"
+    ]
+  },
+  {
+    "id": "n-023",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "picture",
+    "prompt": "突然放假，你想跳進哪個角落？",
+    "followUpPrompts": [
+      "你想在那裡待多久？"
+    ],
+    "image": "扁平溫暖插畫風，畫面無文字。四個角落排成四格：鋪毯子的沙發、擺點心的小茶几、有盆栽的晴天窗台、地毯上的遊戲手把。"
+  },
+  {
+    "id": "n-024",
+    "deckIds": [
+      "freshmen",
+      "friends"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種火鍋料根本不該存在？",
+    "followUpPrompts": [
+      "你會拿什麼換掉它？"
+    ]
+  },
+  {
+    "id": "n-025",
+    "deckIds": [
+      "freshmen",
+      "friends"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種零食根本靠包裝在紅？",
+    "followUpPrompts": [
+      "你推哪種被忽略的零食？"
+    ]
+  },
+  {
+    "id": "n-027",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 1,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種浪漫橋段只會讓你想笑？",
+    "followUpPrompts": [
+      "你想把那一幕改成什麼？"
+    ]
+  },
+  {
+    "id": "n-028",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
     "depth": 1,
     "topic": "人際關係",
     "type": "wildcard",
-    "prompt": "【功能卡｜第一印象】現場所有人輪流用「一個形容詞」說出對抽卡者的第一印象，最後由抽卡者揭曉自己私下其實是什麼樣的人。",
-    "followUpPrompts": [
-      "大家說的形容詞中，哪一個最讓你驚訝？"
-    ]
+    "prompt": "【功能卡｜指定先答】下一張先指定一人回答。",
+    "followUpPrompts": [],
+    "wildcardEffect": "next_card_delegate"
   },
   {
-    "id": "card-053",
-    "deckIds": ["friends", "parents", "couples", "workplace"],
-    "depth": 2,
-    "topic": "人生觀",
-    "type": "wildcard",
-    "prompt": "【功能卡｜全場表決】現場大家同時比出 1 到 5 分回答：「你覺得自己目前對生活的掌控感有幾分？」（1 分完全隨波逐流，5 分極度自律有規劃），再依序簡短分享。",
-    "followUpPrompts": [
-      "分數最高跟分數最低的人，你們羨慕彼此的生活狀態嗎？"
-    ]
-  },
-  {
-    "id": "card-054",
-    "deckIds": ["friends", "couples"],
-    "depth": 2,
-    "topic": "感情處理",
-    "type": "wildcard",
-    "prompt": "【功能卡｜真心誇獎】請抽卡者對現場「右手邊那個人」說出一件你真心覺得他很厲害、但平常很少當面稱讚他的優點。",
-    "followUpPrompts": [
-      "被稱讚的人，你覺得自己平常有意識到這個優點嗎？"
-    ]
-  },
-  {
-    "id": "card-055",
-    "deckIds": ["freshmen", "friends", "parents", "couples", "workplace"],
+    "id": "n-030",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "couples"
+    ],
     "depth": 1,
     "topic": "生活趣味",
-    "type": "wildcard",
-    "prompt": "【功能卡｜Pass 補給站】抽卡者獲得額外 1 次「換一張」安全牌額度！並可直接指定現場任何一個人回答「你最近一次大笑是因為什麼事？」。",
+    "type": "question",
+    "format": "pick",
+    "prompt": "出遊：看海還是爬山？",
     "followUpPrompts": [
-      "把那件好笑的事重述給大家聽聽！"
+      "你想帶什麼去？"
     ]
   },
   {
-    "id": "card-056",
-    "deckIds": ["freshmen", "friends"],
+    "id": "n-031",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "guess",
+    "prompt": "猜左邊的人洗澡時會不會唱歌？",
+    "followUpPrompts": [
+      "本人都在浴室想些什麼？"
+    ]
+  },
+  {
+    "id": "n-033",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 1,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "pick",
+    "prompt": "驚喜：收到一束花還是一份宵夜？",
+    "followUpPrompts": [
+      "你想在哪個時候收到？"
+    ]
+  },
+  {
+    "id": "n-034",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "pick",
+    "prompt": "午餐：吃熟悉的店還是探新店？",
+    "followUpPrompts": [
+      "哪道菜讓你願意改選？"
+    ]
+  },
+  {
+    "id": "n-035",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "picture",
+    "prompt": "哪個天氣最像你現在的心情？",
+    "followUpPrompts": [
+      "什麼小事會讓天氣變一點？"
+    ],
+    "image": "扁平溫暖插畫風，單一清楚構圖，適合手機小螢幕，畫面無文字。四個等大的天氣圖案並排：暖陽、薄雲、細雨、閃電，純色底。"
+  },
+  {
+    "id": "n-036",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "guess",
+    "prompt": "猜左邊的人鬧鐘設幾個？",
+    "followUpPrompts": [
+      "本人起床第一步是什麼？"
+    ]
+  },
+  {
+    "id": "n-037",
+    "deckIds": [
+      "freshmen",
+      "friends"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "pick",
+    "prompt": "宵夜：鹹酥雞還是泡麵？",
+    "followUpPrompts": [
+      "必加哪個配料？"
+    ]
+  },
+  {
+    "id": "n-038",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "guess",
+    "prompt": "猜右邊家長偷閒時都在看什麼？",
+    "followUpPrompts": [
+      "本人最近被哪種影片逗笑？"
+    ]
+  },
+  {
+    "id": "n-039",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "guess",
+    "prompt": "猜左邊的人逛夜市第一攤買什麼？",
+    "followUpPrompts": [
+      "本人怎麼排後面的攤位？"
+    ]
+  },
+  {
+    "id": "n-041",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "rank",
+    "prompt": "今天的耍廢指數幾分？",
+    "followUpPrompts": [
+      "你的滿分耍廢會做什麼？"
+    ]
+  },
+  {
+    "id": "n-042",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "wildcard",
+    "prompt": "【功能卡｜全場投票】下一題大家答，票選最意外答案。",
+    "followUpPrompts": []
+  },
+  {
+    "id": "n-045",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 1,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "rank",
+    "prompt": "一起撐一把傘有幾分心動？",
+    "followUpPrompts": [
+      "怎麼撐才最舒服？"
+    ]
+  },
+  {
+    "id": "n-047",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "picture",
+    "prompt": "你想坐野餐墊的哪個位置？",
+    "followUpPrompts": [
+      "你想從那個位置做什麼？"
+    ],
+    "image": "扁平溫暖插畫風，畫面無文字。四個坐墊排成四格，各自旁邊是：麵包野餐籃、大樹樹蔭、睡著的小狗、泡泡棒。"
+  },
+  {
+    "id": "n-049",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "幫右邊的人配一句遊戲登場台詞。",
+    "followUpPrompts": [
+      "這句話適合什麼場面？"
+    ]
+  },
+  {
+    "id": "n-050",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 1,
+    "topic": "家庭",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種家事晚一天做根本沒差？",
+    "followUpPrompts": [
+      "那段時間你想拿來做什麼？"
+    ]
+  },
+  {
+    "id": "n-053",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "幫左邊的人挑一款超商點心。",
+    "followUpPrompts": [
+      "你是從哪個線索選的？"
+    ]
+  },
+  {
+    "id": "n-054",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種旅遊紀念品最不必買？",
+    "followUpPrompts": [
+      "你會用什麼記住那趟旅行？"
+    ]
+  },
+  {
+    "id": "n-056",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "wildcard",
+    "prompt": "【功能卡｜十秒接力】下題每人限十秒，依序快答。",
+    "followUpPrompts": []
+  },
+  {
+    "id": "n-057",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 1,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種約會地點被捧過頭？",
+    "followUpPrompts": [
+      "換你選會去哪裡？"
+    ]
+  },
+  {
+    "id": "n-059",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "picture",
+    "prompt": "哪隻小動物最像你的起床方式？",
+    "followUpPrompts": [
+      "什麼東西能讓你快點醒？"
+    ],
+    "image": "扁平溫暖插畫風，畫面無文字。四隻動物各在小床上：兔子被鬧鐘叫醒跳起、熊捲在被子裡呼呼睡、貓坐著放空、狗趴著伸懶腰。"
+  },
+  {
+    "id": "n-060",
+    "deckIds": [
+      "freshmen",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "pick",
+    "prompt": "搭車：靠窗還是走道？",
+    "followUpPrompts": [
+      "什麼路程會讓你換邊？"
+    ]
+  },
+  {
+    "id": "n-063",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 1,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "pick",
+    "prompt": "心動時，想被稱讚還是被虧？",
+    "followUpPrompts": [
+      "你想聽哪一句？"
+    ]
+  },
+  {
+    "id": "n-065",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "guess",
+    "prompt": "猜右邊的人手機桌布是哪一類？",
+    "followUpPrompts": [
+      "本人為什麼選這類？"
+    ]
+  },
+  {
+    "id": "n-066",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "pick",
+    "prompt": "追劇：一口氣嗑完還是慢慢看？",
+    "followUpPrompts": [
+      "哪部劇讓你破例？"
+    ]
+  },
+  {
+    "id": "n-067",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 1,
+    "topic": "家庭",
+    "type": "question",
+    "format": "guess",
+    "prompt": "猜左邊家長最常在找什麼東西？",
+    "followUpPrompts": [
+      "本人通常最後在哪裡找到？"
+    ]
+  },
+  {
+    "id": "n-068",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "guess",
+    "prompt": "猜右邊的人會選哪種冰淇淋口味？",
+    "followUpPrompts": [
+      "本人想讓你試哪一口？"
+    ]
+  },
+  {
+    "id": "n-070",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "picture",
+    "prompt": "只能拿一份點心，你拿哪份？",
+    "followUpPrompts": [
+      "你想配什麼飲料？"
+    ],
+    "image": "扁平溫暖插畫風，單一清楚構圖，適合手機小螢幕，畫面無文字。一只圓托盤放四份大小相近的點心：布丁、薯條、草莓蛋糕、飯糰，俯視且不加裝飾。"
+  },
+  {
+    "id": "n-071",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "wildcard",
+    "prompt": "【功能卡｜先猜再答】下一題先猜右邊答案，再揭曉。",
+    "followUpPrompts": []
+  },
+  {
+    "id": "n-073",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "rank",
+    "prompt": "朋友約吃飯，你有多好揪？",
+    "followUpPrompts": [
+      "哪一道菜可以直接揪到你？"
+    ]
+  },
+  {
+    "id": "n-074",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "rank",
+    "prompt": "自己好好吃一頓熱飯有多爽？",
+    "followUpPrompts": [
+      "你最想慢慢吃哪一道？"
+    ]
+  },
+  {
+    "id": "n-076",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "rank",
+    "prompt": "你的桌面整齊度幾分？",
+    "followUpPrompts": [
+      "哪樣東西一定要放手邊？"
+    ]
+  },
+  {
+    "id": "n-077",
+    "deckIds": [
+      "freshmen",
+      "friends"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種料不該出現在披薩上？",
+    "followUpPrompts": [
+      "你願意給哪種怪口味機會？"
+    ]
+  },
+  {
+    "id": "n-078",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種桌遊規則應該直接刪掉？",
+    "followUpPrompts": [
+      "你想怎麼改才好玩？"
+    ]
+  },
+  {
+    "id": "n-079",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 1,
+    "topic": "家庭",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種親子行程其實大人更想玩？",
+    "followUpPrompts": [
+      "你最想玩哪一站？"
+    ]
+  },
+  {
+    "id": "n-080",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 1,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "說一個現場某人今天讓你想多聊的地方。",
+    "followUpPrompts": [
+      "你會從哪個話題聊起？"
+    ]
+  },
+  {
+    "id": "n-082",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "picture",
+    "prompt": "哪張椅子讓你最想坐下？",
+    "followUpPrompts": [
+      "坐下後第一件事想做什麼？"
+    ],
+    "image": "扁平溫暖插畫風，單一清楚構圖，適合手機小螢幕，畫面無文字。四張風格鮮明的空椅並排：搖椅、懶骨頭、高腳椅、小板凳，沒有其他家具。"
+  },
+  {
+    "id": "n-083",
+    "deckIds": [
+      "freshmen"
+    ],
     "depth": 2,
     "topic": "生活趣味",
     "type": "question",
-    "prompt": "如果可以立刻獲得一項「沒辦法拿來賺大錢、但能讓日常生活爽度提升 10 倍」的超能力，你想要什麼？",
+    "format": "story",
+    "prompt": "說一次搭錯車卻遇到趣事的經驗。",
     "followUpPrompts": [
-      "你每天會在哪個時刻最需要這個能力？",
-      "現場有人選的超能力讓你覺得超聰明的嗎？"
+      "你後來怎麼回去的？"
     ]
   },
   {
-    "id": "card-057",
-    "deckIds": ["couples", "parents"],
+    "id": "n-084",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "story",
+    "prompt": "說一次你出門大迷路的經過。",
+    "followUpPrompts": [
+      "最後是怎麼找到路的？",
+      "同行的人當時什麼反應？"
+    ]
+  },
+  {
+    "id": "n-085",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "wildcard",
+    "prompt": "【功能卡｜指定點名】本回合不按順序，由你指定下一位答題者。",
+    "followUpPrompts": [],
+    "wildcardEffect": "next_card_pick_player"
+  },
+  {
+    "id": "n-086",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 2,
+    "topic": "家庭",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次孩子一句話讓你笑到不行？",
+    "followUpPrompts": [
+      "當時你怎麼接話？"
+    ]
+  },
+  {
+    "id": "n-087",
+    "deckIds": [
+      "couples"
+    ],
     "depth": 2,
     "topic": "感情處理",
     "type": "question",
-    "prompt": "在日常生活裡，什麼樣「不花錢、但很有心」的小舉動，最能讓你感覺自己是被深刻在乎的？",
+    "format": "story",
+    "prompt": "哪次收到的小禮物讓你記很久？",
     "followUpPrompts": [
-      "你有跟身邊的人明確表達過這件事嗎？",
-      "你平常表達在乎的方式，也是這一種嗎？"
+      "送禮的人猜中了你哪個喜好？"
     ]
   },
   {
-    "id": "card-058",
-    "deckIds": ["freshmen", "workplace"],
+    "id": "n-088",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次新同事的一句話讓你放鬆？",
+    "followUpPrompts": [
+      "你現在會怎麼接待新人？"
+    ]
+  },
+  {
+    "id": "n-090",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "guess",
+    "prompt": "猜一位朋友最想重玩哪趟旅行。",
+    "followUpPrompts": [
+      "本人最想重來哪一段？"
+    ]
+  },
+  {
+    "id": "n-091",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 2,
+    "topic": "家庭",
+    "type": "question",
+    "format": "pick",
+    "prompt": "假日：排滿活動還是留白？",
+    "followUpPrompts": [
+      "哪次假日讓你改變安排？"
+    ]
+  },
+  {
+    "id": "n-092",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "pick",
+    "prompt": "想念時：傳訊息還是直接打電話？",
+    "followUpPrompts": [
+      "什麼時候會換另一種？"
+    ]
+  },
+  {
+    "id": "n-094",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "picture",
+    "prompt": "哪種速度最像今天的你？",
+    "followUpPrompts": [
+      "什麼事會讓你加速？"
+    ],
+    "image": "扁平溫暖插畫風，單一清楚構圖，適合手機小螢幕，畫面無文字。同一條平直小路上分別有蝸牛、步行者、腳踏車與滑板，彼此不重疊，背景留白。"
+  },
+  {
+    "id": "n-095",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "guess",
+    "prompt": "猜左邊的人會帶什麼去露營？",
+    "followUpPrompts": [
+      "本人選它的原因是什麼？"
+    ]
+  },
+  {
+    "id": "n-096",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "pick",
+    "prompt": "臨時邀約：說走就走還是先婉拒？",
+    "followUpPrompts": [
+      "什麼邀約讓你願意破例？"
+    ]
+  },
+  {
+    "id": "n-097",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "guess",
+    "prompt": "猜一位家長以前迷過什麼興趣。",
+    "followUpPrompts": [
+      "本人最想重拾哪一小部分？"
+    ]
+  },
+  {
+    "id": "n-098",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "guess",
+    "prompt": "猜現場一人累時最想被怎麼陪？",
+    "followUpPrompts": [
+      "本人希望大家先做什麼？"
+    ]
+  },
+  {
+    "id": "n-099",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "wildcard",
+    "prompt": "【功能卡｜反向提問】下一題答完，回問提問者同題。",
+    "followUpPrompts": []
+  },
+  {
+    "id": "n-100",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "guess",
+    "prompt": "猜一位同事想教大家哪個小技巧。",
+    "followUpPrompts": [
+      "本人可以怎麼示範第一步？"
+    ]
+  },
+  {
+    "id": "n-101",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "story",
+    "prompt": "你最近存的一張截圖是什麼？",
+    "followUpPrompts": [
+      "後來實際派上什麼用場？"
+    ]
+  },
+  {
+    "id": "n-102",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "替一位朋友推薦一個他能教的技能。",
+    "followUpPrompts": [
+      "本人會怎麼教第一課？"
+    ]
+  },
+  {
+    "id": "n-106",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 2,
+    "topic": "人生觀",
+    "type": "question",
+    "format": "picture",
+    "prompt": "這三扇門，你最想推開哪扇？",
+    "followUpPrompts": [
+      "你希望門後遇到什麼？"
+    ],
+    "image": "扁平溫暖插畫風，單一清楚構圖，適合手機小螢幕，畫面無文字。三扇略開的門並排，門縫分別透出樹葉、星光、暖黃燈光；不畫門牌與文字。"
+  },
+  {
+    "id": "n-107",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪個熱門景點你不想再去？",
+    "followUpPrompts": [
+      "換你帶路會去哪裡？"
+    ]
+  },
+  {
+    "id": "n-108",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種聚會規矩其實可以廢掉？",
+    "followUpPrompts": [
+      "你想換成什麼做法？"
+    ]
+  },
+  {
+    "id": "n-109",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 2,
+    "topic": "家庭",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪句育兒建議你最想改寫？",
+    "followUpPrompts": [
+      "換成你的版本會怎麼說？"
+    ]
+  },
+  {
+    "id": "n-110",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪條戀愛守則你想劃掉？",
+    "followUpPrompts": [
+      "你會用什麼約定替代？"
+    ]
+  },
+  {
+    "id": "n-111",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種團康遊戲你最想直接廢掉？",
+    "followUpPrompts": [
+      "怎麼改你會更想參加？"
+    ]
+  },
+  {
+    "id": "n-113",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "wildcard",
+    "prompt": "【功能卡｜默契連線】下題兩人同時答，看默契。",
+    "followUpPrompts": []
+  },
+  {
+    "id": "n-115",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 2,
+    "topic": "家庭",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "請一位家長分享他的省事小招。",
+    "followUpPrompts": [
+      "什麼場合最適合用這招？"
+    ]
+  },
+  {
+    "id": "n-116",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "替指定一人安排一小時的理想約會。",
+    "followUpPrompts": [
+      "被安排的人最想調整哪一段？"
+    ]
+  },
+  {
+    "id": "n-117",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "邀一位同事推薦他的放鬆小習慣。",
+    "followUpPrompts": [
+      "什麼時候做最有感？"
+    ]
+  },
+  {
+    "id": "n-118",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "picture",
+    "prompt": "聚會剛開始，你會坐哪裡？",
+    "followUpPrompts": [
+      "什麼會讓你換個位置？"
+    ],
+    "image": "扁平溫暖插畫風，畫面無文字。四張一樣的空扶手椅排成四格，各自旁邊是：兩個聊天的人、點心小桌、掛窗簾的窗戶、地上的桌遊和骰子。"
+  },
+  {
+    "id": "n-119",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "請一個人推薦你一個他的興趣。",
+    "followUpPrompts": [
+      "新手第一步可以做什麼？"
+    ]
+  },
+  {
+    "id": "n-120",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次衝動買的東西真的派上用場？",
+    "followUpPrompts": [
+      "現在你怎麼用它？"
+    ]
+  },
+  {
+    "id": "n-121",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 2,
+    "topic": "家庭",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次你發現自己說話像家裡長輩？",
+    "followUpPrompts": [
+      "當下你是什麼反應？"
+    ]
+  },
+  {
+    "id": "n-122",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次你因為一個小動作心動？",
+    "followUpPrompts": [
+      "那個動作特別在哪裡？"
+    ]
+  },
+  {
+    "id": "n-123",
+    "deckIds": [
+      "workplace"
+    ],
     "depth": 2,
     "topic": "面對方法",
     "type": "question",
-    "prompt": "遇到一個完全不熟、但必須一起合作完成任務的環境時，你會怎麼讓自己最快進入狀況？",
+    "format": "story",
+    "prompt": "哪次你用笨方法解決了小麻煩？",
     "followUpPrompts": [
-      "這套方法在哪一次新環境中特別成功或失效過？",
-      "你通常需要多久才會對一個新環境產生歸屬感？"
+      "哪一步意外最管用？"
     ]
   },
   {
-    "id": "card-059",
-    "deckIds": ["friends", "parents"],
+    "id": "n-124",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪件小東西讓你一直捨不得丟？",
+    "followUpPrompts": [
+      "它平常被你放在哪裡？"
+    ]
+  },
+  {
+    "id": "n-125",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "guess",
+    "prompt": "猜一位朋友最想開什麼小店。",
+    "followUpPrompts": [
+      "本人會賣哪個招牌？"
+    ]
+  },
+  {
+    "id": "n-127",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "wildcard",
+    "prompt": "【功能卡｜一句接棒】下題每人一句，接前人的答案。",
+    "followUpPrompts": []
+  },
+  {
+    "id": "n-128",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "pick",
+    "prompt": "合照：公開放還是自己留著？",
+    "followUpPrompts": [
+      "你會怎麼挑那張合照？"
+    ]
+  },
+  {
+    "id": "n-130",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 2,
+    "topic": "面對方法",
+    "type": "question",
+    "format": "picture",
+    "prompt": "遇到岔路，你會選哪一條？",
+    "followUpPrompts": [
+      "什麼線索會讓你重新選？"
+    ],
+    "image": "扁平溫暖插畫風，單一清楚構圖，適合手機小螢幕，畫面無文字。一個起點分出三條短路：平坦繞彎的小路、直通小坡的石階、花叢旁的窄路；終點都在畫面外。"
+  },
+  {
+    "id": "n-131",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "pick",
+    "prompt": "新群組：先打招呼還是先潛水？",
+    "followUpPrompts": [
+      "什麼話題會讓你冒泡？"
+    ]
+  },
+  {
+    "id": "n-132",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "pick",
+    "prompt": "朋友遲到：先開動還是等到齊？",
+    "followUpPrompts": [
+      "等多久你會換邊？"
+    ]
+  },
+  {
+    "id": "n-133",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "story",
+    "prompt": "最近哪次你暫時忘了自己是家長？",
+    "followUpPrompts": [
+      "那一小段時間你在做什麼？"
+    ]
+  },
+  {
+    "id": "n-134",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "guess",
+    "prompt": "猜左邊的人想和你一起學什麼？",
+    "followUpPrompts": [
+      "本人最期待哪個過程？"
+    ]
+  },
+  {
+    "id": "n-135",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次合作靠一個小動作變順？",
+    "followUpPrompts": [
+      "別人可以怎麼學這個做法？"
+    ]
+  },
+  {
+    "id": "n-136",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種排隊美食根本不值得排？",
+    "followUpPrompts": [
+      "你最多願意等多久？"
+    ]
+  },
+  {
+    "id": "n-137",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次聚會的小插曲讓你記到現在？",
+    "followUpPrompts": [
+      "別人記得的細節有什麼不同？"
+    ]
+  },
+  {
+    "id": "n-138",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 2,
+    "topic": "家庭",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種家庭節日儀式可以簡化？",
+    "followUpPrompts": [
+      "你最想留下哪一段？"
+    ]
+  },
+  {
+    "id": "n-139",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "pick",
+    "prompt": "每天報平安：剛好還是有壓力？",
+    "followUpPrompts": [
+      "怎麼報會讓你覺得舒服？"
+    ]
+  },
+  {
+    "id": "n-140",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "rank",
+    "prompt": "被當眾稱讚，你有多自在？",
+    "followUpPrompts": [
+      "怎樣的稱讚你最收得下？"
+    ]
+  },
+  {
+    "id": "n-141",
+    "deckIds": [
+      "parents",
+      "friends",
+      "couples"
+    ],
+    "depth": 2,
+    "topic": "家庭",
+    "type": "question",
+    "format": "picture",
+    "prompt": "哪個碗最像你家的相處方式？",
+    "followUpPrompts": [
+      "想到家裡哪個日常片刻？"
+    ],
+    "image": "扁平溫暖插畫風，單一清楚構圖，適合手機小螢幕，畫面無文字。三只大碗並排，分別裝分區不混合的飯菜、混拌的沙拉、各種食材同煮的湯；俯視且輪廓清楚。"
+  },
+  {
+    "id": "n-142",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "wildcard",
+    "prompt": "【功能卡｜故事接龍】每人一句，接出虛構出遊故事。",
+    "followUpPrompts": []
+  },
+  {
+    "id": "n-143",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "guess",
+    "prompt": "猜右邊的人放假最常去哪裡？",
+    "followUpPrompts": [
+      "本人喜歡那裡的哪一點？"
+    ]
+  },
+  {
+    "id": "n-144",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "請一位朋友替你挑個新嗜好。",
+    "followUpPrompts": [
+      "你覺得最容易卡在哪一步？"
+    ]
+  },
+  {
+    "id": "n-146",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種「貼心」其實不合你的胃口？",
+    "followUpPrompts": [
+      "怎麼改會更適合你？"
+    ]
+  },
+  {
+    "id": "n-147",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 2,
+    "topic": "面對方法",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種效率妙招對你反而更麻煩？",
+    "followUpPrompts": [
+      "你後來怎麼調整？"
+    ]
+  },
+  {
+    "id": "n-148",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "story",
+    "prompt": "說一次你跟陌生人聊起來的經過。",
+    "followUpPrompts": [
+      "哪句話讓你願意接著聊？"
+    ]
+  },
+  {
+    "id": "n-149",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "哪種「必看神作」你其實看不下去？",
+    "followUpPrompts": [
+      "什麼作品反而留住你？"
+    ]
+  },
+  {
+    "id": "n-151",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次聊天讓你忘了看時間？",
+    "followUpPrompts": [
+      "哪個話題讓你停不下來？"
+    ]
+  },
+  {
+    "id": "n-152",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "請一位同事教你一句好懂的行話。",
+    "followUpPrompts": [
+      "換成日常比喻會怎麼說？"
+    ]
+  },
+  {
+    "id": "n-153",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 2,
+    "topic": "面對方法",
+    "type": "question",
+    "format": "picture",
+    "prompt": "行李只能留一件，你會留什麼？",
+    "followUpPrompts": [
+      "它會怎麼陪你度過陌生的一天？"
+    ],
+    "image": "扁平溫暖插畫風，單一清楚構圖，適合手機小螢幕，畫面無文字。一只攤開的小行李箱，裡面整齊放著小毛毯、相機、空白筆記本、絨毛熊，四件物品大小相近。"
+  },
+  {
+    "id": "n-154",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "story",
+    "prompt": "剛到陌生地方時，誰曾替你留位子？",
+    "followUpPrompts": [
+      "當時哪個小動作讓你安心？"
+    ]
+  },
+  {
+    "id": "n-155",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次朋友陪你，卻幾乎沒說話？",
+    "followUpPrompts": [
+      "當時的陪伴幫了你什麼？"
+    ]
+  },
+  {
+    "id": "n-156",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "wildcard",
+    "prompt": "【功能卡｜手勢同步】下一題答完，大家倒數三秒，同時比 1–5 分表示多有同感。",
+    "followUpPrompts": []
+  },
+  {
+    "id": "n-157",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 3,
+    "topic": "家庭",
+    "type": "question",
+    "format": "truth",
+    "prompt": "最近哪次你很想暫停當家長？",
+    "followUpPrompts": [
+      "那時最希望有人接手什麼？"
+    ]
+  },
+  {
+    "id": "n-158",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 3,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "truth",
+    "prompt": "哪次你想被安慰，卻裝得很輕鬆？",
+    "followUpPrompts": [
+      "當時希望對方怎麼開口？"
+    ]
+  },
+  {
+    "id": "n-159",
+    "deckIds": [
+      "workplace"
+    ],
     "depth": 3,
     "topic": "面對方法",
     "type": "question",
-    "prompt": "當你發現身邊很親近的人正在走一條「你覺得很危險或會受傷的路」，你會強硬阻止，還是選擇尊重並在他身邊接住他？",
+    "format": "story",
+    "prompt": "哪次你承認不懂，事情反而變順？",
     "followUpPrompts": [
-      "你有沒有曾經被這樣接住、或這樣接住別人的經驗？",
-      "在「給建議」和「純陪伴」之間，你現在比較傾向哪一邊？"
+      "對方怎麼回讓你敢繼續問？"
     ]
   },
   {
-    "id": "card-060",
-    "deckIds": ["freshmen", "friends", "parents", "couples", "workplace"],
+    "id": "n-160",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 2,
+    "topic": "面對方法",
+    "type": "question",
+    "format": "truth",
+    "prompt": "最近一次說「我不會」是什麼時候？",
+    "followUpPrompts": [
+      "怎樣的回應會讓你鬆口氣？"
+    ]
+  },
+  {
+    "id": "n-161",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "truth",
+    "prompt": "哪次你說沒事，其實想有人多問一句？",
+    "followUpPrompts": [
+      "那時希望聽到什麼？"
+    ]
+  },
+  {
+    "id": "n-162",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 3,
+    "topic": "家庭",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次你向孩子說了對不起？",
+    "followUpPrompts": [
+      "說出口後現場有什麼變化？"
+    ]
+  },
+  {
+    "id": "n-163",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 3,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次有人尊重了你的「先不要」？",
+    "followUpPrompts": [
+      "那次回應讓你感覺如何？"
+    ]
+  },
+  {
+    "id": "n-164",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "truth",
+    "prompt": "哪次受人稱讚，你卻不太敢收下？",
+    "followUpPrompts": [
+      "現在想怎麼回應那句稱讚？"
+    ]
+  },
+  {
+    "id": "n-165",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "picture",
+    "prompt": "哪艘小船像你喜歡的合作方式？",
+    "followUpPrompts": [
+      "哪次合作讓你想到這艘船？"
+    ],
+    "image": "扁平溫暖插畫風，單一清楚構圖，適合手機小螢幕，畫面無文字。三艘小船並排：兩人一起划槳、一人划槳一人望遠、一人各划一艘靠在一起的小舟；水面平靜。"
+  },
+  {
+    "id": "n-166",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次有人記得你隨口說的小事？",
+    "followUpPrompts": [
+      "你當時怎麼回應？"
+    ]
+  },
+  {
+    "id": "n-167",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "向一位朋友補說一次具體的謝謝。",
+    "followUpPrompts": [
+      "那件事後來怎麼影響你？"
+    ]
+  },
+  {
+    "id": "n-168",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 3,
+    "topic": "家庭",
+    "type": "question",
+    "format": "truth",
+    "prompt": "哪次你需要幫忙，卻說不出口？",
+    "followUpPrompts": [
+      "怎麼問你會比較容易接受？"
+    ]
+  },
+  {
+    "id": "n-169",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 3,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "truth",
+    "prompt": "哪次你怕被誤會，反而沒有說話？",
+    "followUpPrompts": [
+      "現在會怎麼說那句話？"
+    ]
+  },
+  {
+    "id": "n-170",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "wildcard",
+    "prompt": "【功能卡｜借你麥克】邀一人選剛才的答案追問一句。",
+    "followUpPrompts": []
+  },
+  {
+    "id": "n-171",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次有人願意等你把話說完？",
+    "followUpPrompts": [
+      "那個空檔對你有什麼幫助？"
+    ]
+  },
+  {
+    "id": "n-172",
+    "deckIds": [
+      "freshmen"
+    ],
     "depth": 3,
     "topic": "人生觀",
     "type": "question",
-    "prompt": "如果今天這場聚會結束後，大家只能記住你今天說過的「一件事」或「一個特質」，你最希望是哪一個？",
+    "format": "story",
+    "prompt": "哪次你放下做到完美的念頭？",
     "followUpPrompts": [
-      "為什麼這個部分對現階段的你來說特別重要？"
+      "放下後第一個感覺是什麼？"
+    ]
+  },
+  {
+    "id": "n-173",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 3,
+    "topic": "面對方法",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次你終於說出「我今天不行」？",
+    "followUpPrompts": [
+      "對方怎麼接住這句話？"
+    ]
+  },
+  {
+    "id": "n-174",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 3,
+    "topic": "家庭",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次家人看見了你沒說的疲累？",
+    "followUpPrompts": [
+      "對方做了哪件小事？"
+    ]
+  },
+  {
+    "id": "n-175",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 3,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次你終於把自己的需要說清楚？",
+    "followUpPrompts": [
+      "對方怎樣回你最有幫助？"
+    ]
+  },
+  {
+    "id": "n-177",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "picture",
+    "prompt": "哪段散步最像你想要的約會？",
+    "followUpPrompts": [
+      "你想在哪裡停下來多待一下？"
+    ],
+    "image": "扁平溫暖插畫風，單一清楚構圖，適合手機小螢幕，畫面無文字。三條短步道並排，各有兩個簡單人影同行：熱鬧夜市、安靜河岸、樹蔭小徑；每條只留兩個辨識物件。"
+  },
+  {
+    "id": "n-178",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "truth",
+    "prompt": "哪次想加入聊天，卻沒接上話？",
+    "followUpPrompts": [
+      "別人怎麼接你會比較好開口？"
+    ]
+  },
+  {
+    "id": "n-179",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "truth",
+    "prompt": "哪次你怕掃興，沒說出自己的想法？",
+    "followUpPrompts": [
+      "現在會怎麼開口？"
+    ]
+  },
+  {
+    "id": "n-180",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 3,
+    "topic": "人生觀",
+    "type": "question",
+    "format": "story",
+    "prompt": "當家長後，哪次你重新做回喜歡的事？",
+    "followUpPrompts": [
+      "你怎麼挪出那段時間？"
+    ]
+  },
+  {
+    "id": "n-181",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 3,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "告訴在場一人，哪個相處片刻讓你放鬆。",
+    "followUpPrompts": [
+      "那個片刻少了什麼壓力？"
+    ]
+  },
+  {
+    "id": "n-183",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 3,
+    "topic": "面對方法",
+    "type": "question",
+    "format": "story",
+    "prompt": "說一次你硬著頭皮求助的經過。",
+    "followUpPrompts": [
+      "哪一步最難開口？"
+    ]
+  },
+  {
+    "id": "n-184",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "wildcard",
+    "prompt": "【功能卡｜無聲開場】下一題先比手畫腳，再說答案。",
+    "followUpPrompts": []
+  },
+  {
+    "id": "n-185",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 3,
+    "topic": "人生觀",
+    "type": "question",
+    "format": "story",
+    "prompt": "說一次你不再勉強自己的決定。",
+    "followUpPrompts": [
+      "那之後你空出了什麼？"
+    ]
+  },
+  {
+    "id": "n-186",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 3,
+    "topic": "家庭",
+    "type": "question",
+    "format": "truth",
+    "prompt": "哪次你忍住沒照長輩的方式做？",
+    "followUpPrompts": [
+      "你當時怎麼跟自己說？"
+    ]
+  },
+  {
+    "id": "n-188",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次小小的幫忙讓你記到現在？",
+    "followUpPrompts": [
+      "那時為什麼特別需要它？"
+    ]
+  },
+  {
+    "id": "n-189",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 2,
+    "topic": "家庭",
+    "type": "question",
+    "format": "picture",
+    "prompt": "忙了一天，你想要哪種幫忙？",
+    "followUpPrompts": [
+      "怎樣開口會讓你比較好接受？"
+    ],
+    "image": "扁平溫暖插畫風，畫面無文字。四格場景：有人端湯給沙發上累了的人、一雙手把玩具收進籃子、兩人安靜並坐、一個人戴耳機喝茶獨處。"
+  },
+  {
+    "id": "n-190",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "對一人說，他剛才哪句話讓你安心。",
+    "followUpPrompts": [
+      "那句話讓你想到什麼？"
+    ]
+  },
+  {
+    "id": "n-191",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "truth",
+    "prompt": "最近哪次你特別想找人陪？",
+    "followUpPrompts": [
+      "怎樣的陪伴最剛好？"
+    ]
+  },
+  {
+    "id": "n-192",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 3,
+    "topic": "家庭",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次你接受家裡亂一點也沒關係？",
+    "followUpPrompts": [
+      "當天你選擇先照顧什麼？"
+    ]
+  },
+  {
+    "id": "n-194",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "告訴一人，今天哪個回答讓你有共鳴。",
+    "followUpPrompts": [
+      "你想到自己的哪段經驗？"
+    ]
+  },
+  {
+    "id": "n-195",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 3,
+    "topic": "人生觀",
+    "type": "question",
+    "format": "truth",
+    "prompt": "最近哪件小事讓你覺得自己還不錯？",
+    "followUpPrompts": [
+      "你想怎麼記住這一刻？"
+    ]
+  },
+  {
+    "id": "n-196",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "對一位朋友說你記得他哪次努力。",
+    "followUpPrompts": [
+      "那個畫面為什麼留在你心裡？"
+    ]
+  },
+  {
+    "id": "n-197",
+    "deckIds": [
+      "parents"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "跟一位家長說，你聽見了他哪份辛苦。",
+    "followUpPrompts": [
+      "本人希望別人怎麼陪你？"
+    ]
+  },
+  {
+    "id": "n-200",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 3,
+    "topic": "人生觀",
+    "type": "question",
+    "format": "truth",
+    "prompt": "哪件做完的小事，你還沒誇過自己？",
+    "followUpPrompts": [
+      "你想給當時的自己哪句話？"
+    ]
+  },
+  {
+    "id": "m-001",
+    "deckIds": [
+      "freshmen",
+      "friends"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "guess",
+    "prompt": "誰最可能半夜突然訂機票出國？",
+    "followUpPrompts": [
+      "被指的人會飛去哪裡？",
+      "他會帶誰一起走？"
+    ]
+  },
+  {
+    "id": "m-002",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "spotlight",
+    "prompt": "用一杯手搖飲形容右手邊的人。",
+    "followUpPrompts": [
+      "甜度冰塊怎麼配？",
+      "本人同意這杯嗎？"
+    ]
+  },
+  {
+    "id": "m-003",
+    "deckIds": [
+      "friends"
+    ],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "pick",
+    "prompt": "情侶該不該互看手機？",
+    "followUpPrompts": [
+      "哪種情況你會改變立場？",
+      "有過因此吵架的經驗嗎？"
+    ]
+  },
+  {
+    "id": "m-004",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "hot_take",
+    "prompt": "說一個你覺得被高估的東西。",
+    "followUpPrompts": [
+      "誰想出來替它辯護？"
+    ]
+  },
+  {
+    "id": "m-005",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "story",
+    "prompt": "相簿裡最近一張不是食物的照片是什麼？",
+    "followUpPrompts": [
+      "那天發生了什麼？",
+      "拍完有傳給誰嗎？"
+    ]
+  },
+  {
+    "id": "m-006",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 1,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "story",
+    "prompt": "你第一次覺得一個人可愛，是因為他做了什麼？",
+    "followUpPrompts": [
+      "那個瞬間你怎麼反應？"
+    ]
+  },
+  {
+    "id": "m-007",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 3,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪一刻你發現自己真的在乎一個人？",
+    "followUpPrompts": [
+      "你後來有讓對方知道嗎？"
+    ]
+  },
+  {
+    "id": "m-008",
+    "deckIds": [
+      "couples"
+    ],
+    "depth": 3,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "truth",
+    "prompt": "面對在乎的人，你最怕被看見哪一面？",
+    "followUpPrompts": [
+      "如果被看見了，你希望他怎麼反應？"
+    ]
+  },
+  {
+    "id": "m-009",
+    "deckIds": [
+      "couples",
+      "friends"
+    ],
+    "depth": 3,
+    "topic": "感情處理",
+    "type": "question",
+    "format": "truth",
+    "prompt": "你最希望在乎的人記住你哪件事？",
+    "followUpPrompts": [
+      "為什麼是這件事？"
+    ]
+  },
+  {
+    "id": "m-010",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 3,
+    "topic": "面對方法",
+    "type": "question",
+    "format": "story",
+    "prompt": "哪次工作出包，最後被好好接住？",
+    "followUpPrompts": [
+      "是誰接住你的？",
+      "現在換你會怎麼接別人？"
+    ]
+  },
+  {
+    "id": "m-011",
+    "deckIds": [
+      "workplace"
+    ],
+    "depth": 3,
+    "topic": "人生觀",
+    "type": "question",
+    "format": "truth",
+    "prompt": "這份工作哪一刻讓你覺得值得？",
+    "followUpPrompts": [
+      "那一刻有人知道嗎？"
+    ]
+  },
+  {
+    "id": "m-012",
+    "deckIds": [
+      "freshmen",
+      "friends",
+      "parents",
+      "couples",
+      "workplace"
+    ],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "format": "rank",
+    "prompt": "你的社交電量現在剩幾格？",
+    "followUpPrompts": [
+      "什麼事能幫你充電？",
+      "誰的電量最讓你意外？"
+    ]
+  },
+  {
+    "id": "m-013",
+    "deckIds": [
+      "freshmen"
+    ],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "format": "truth",
+    "prompt": "剛認識一群人時，你最怕被貼上什麼標籤？",
+    "followUpPrompts": [
+      "這個標籤曾經跟著你很久嗎？"
     ]
   }
 ]

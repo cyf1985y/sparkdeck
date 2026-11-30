@@ -75,6 +75,7 @@ function draw(session: GameSession, lookup: (id: string) => Card | undefined): G
     revealed: false,
     timerStartedAt: null,
     delegateActive: !!next && previous?.wildcardEffect === 'next_card_delegate',
+    pickActive: !!next && previous?.wildcardEffect === 'next_card_pick_player',
   };
 }
 
@@ -278,6 +279,7 @@ export const useGameStore = create<GameState>()(
           revealed: false,
           timerStartedAt: null,
           delegateActive: false,
+          pickActive: false,
           answeredCount: 0,
         };
         set({ session: draw(base, cardLookup(custom)), screen: 'game' });

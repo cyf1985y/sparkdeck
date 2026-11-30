@@ -87,6 +87,7 @@ export function GameScreen({ session }: { session: GameSession }) {
               revealed={session.revealed}
               remaining={session.drawPileIds.length}
               delegateActive={session.delegateActive}
+              pickActive={!!session.pickActive}
               exitDirection={exitDirection}
               onReveal={reveal}
               onSwipe={(direction) => next(direction, answer)}

@@ -2,6 +2,7 @@ import { Sparkles, UserPlus } from 'lucide-react';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useTransform } from 'motion/react';
 import sparkleArt from '../assets/art/card-back-sparkle.webp';
 import { splitWildcard } from '../data/cards';
+import { FORMAT_META, pictureFor, WILDCARD_ICON } from '../data/formats';
 import type { Card } from '../types';
 import { FollowUpDrawer } from './FollowUpDrawer';
 import { DepthStars } from './ui';
@@ -12,6 +13,7 @@ interface CardDeckProps {
   /** 牌堆裡還剩幾張（不含目前這張），用來畫底下的層疊。 */
   remaining: number;
   delegateActive: boolean;
+  pickActive: boolean;
   /** 卡片飛出的方向：1 往右、-1 往左。 */
   exitDirection: number;
   onReveal: () => void;
@@ -44,12 +46,14 @@ export function CardDeck(props: CardDeckProps) {
   );
 }
 
-function SwipeCard({ card, revealed, delegateActive, exitDirection, onReveal, onSwipe }: CardDeckProps) {
+function SwipeCard({ card, revealed, delegateActive, pickActive, exitDirection, onReveal, onSwipe }: CardDeckProps) {
   const reduce = useReducedMotion();
   const x = useMotionValue(0);
   const rotate = useTransform(x, [-220, 220], [-12, 12]);
   const isWildcard = card.type === 'wildcard';
   const wildcard = isWildcard ? splitWildcard(card.prompt) : null;
+  const format = !isWildcard && card.format ? FORMAT_META[card.format] : null;
+  const picture = card.format === 'picture' ? pictureFor(card.id) : undefined;
 
   return (
     <motion.div
@@ -103,24 +107,51 @@ function SwipeCard({ card, revealed, delegateActive, exitDirection, onReveal, on
             isWildcard ? 'bg-ink text-paper ring-ink' : 'bg-card text-ink ring-line'
           }`}
         >
-          <div className="flex items-center justify-between gap-2">
-            {isWildcard ? (
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-lv1 px-3 py-1 text-xs font-bold text-ink">
-                <Sparkles className="size-3.5" aria-hidden="true" />
+          {isWildcard ? (
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-2 text-sm font-bold text-lv1">
+                {WILDCARD_ICON ? (
+                  <img src={WILDCARD_ICON} alt="" aria-hidden="true" width={36} height={36} draggable={false} className="size-9" />
+                ) : (
+                  <Sparkles className="size-4" aria-hidden="true" />
+                )}
                 功能卡
               </span>
-            ) : (
+              <span className="text-xs font-medium text-paper/70">改變玩法的特殊卡</span>
+            </div>
+          ) : format ? (
+            <div data-testid="card-format">
+              <div className="flex items-center justify-between gap-2">
+                <span className="inline-flex items-center gap-2 text-sm font-bold">
+                  {format.icon && (
+                    <img src={format.icon} alt="" aria-hidden="true" width={36} height={36} draggable={false} className="size-9" />
+                  )}
+                  {format.label}
+                </span>
+                <DepthStars depth={card.depth} />
+              </div>
+              <p className="mt-1 flex justify-between gap-2 text-xs text-muted">
+                <span>{format.rule}</span>
+                <span className="shrink-0 font-medium">#{card.topic}</span>
+              </p>
+            </div>
+          ) : (
+            <div className="flex items-center justify-between gap-2">
               <DepthStars depth={card.depth} />
-            )}
-            <span className={`text-xs font-medium ${isWildcard ? 'text-paper/70' : 'text-muted'}`}>
-              #{card.topic}
-            </span>
-          </div>
+              <span className="text-xs font-medium text-muted">#{card.topic}</span>
+            </div>
+          )}
 
           {delegateActive && !isWildcard && (
             <p className="flex items-start gap-2 rounded-2xl bg-spark-soft px-3.5 py-2.5 text-sm font-medium text-spark">
               <UserPlus className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
               指定同行：唸完題目後，先指定一位玩家回答，你再回答。
+            </p>
+          )}
+          {pickActive && !isWildcard && (
+            <p className="flex items-start gap-2 rounded-2xl bg-spark-soft px-3.5 py-2.5 text-sm font-medium text-spark">
+              <UserPlus className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
+              指定點名：這題由剛才抽到功能卡的人指定誰回答。
             </p>
           )}
 
@@ -129,6 +160,18 @@ function SwipeCard({ card, revealed, delegateActive, exitDirection, onReveal, on
               <>
                 <h2 className="text-3xl font-bold text-lv1">{wildcard.title}</h2>
                 <p className="mt-3 text-lg leading-relaxed">{wildcard.body}</p>
+              </>
+            ) : picture ? (
+              <>
+                <img
+                  src={picture}
+                  alt={card.image ?? ''}
+                  width={900}
+                  height={600}
+                  draggable={false}
+                  className="aspect-[3/2] w-full shrink-0 rounded-2xl object-contain"
+                />
+                <h2 className="mt-3 text-xl leading-snug font-bold">{card.prompt}</h2>
               </>
             ) : (
               <h2 className={`font-bold ${promptSize(card.prompt)}`}>{card.prompt}</h2>

@@ -79,7 +79,7 @@ describe('presets', () => {
   it('have the question counts from the spec', () => {
     const cards = allCards([]);
     const counts = PRESETS.map((p) => selectPool(cards, apply(DEFAULT_SETTINGS, p.id)).questions.length);
-    expect(counts).toEqual([10, 36, 43]);
+    expect(counts).toEqual([32, 58, 81]);
   });
 
   it('every preset replaces the decks', () => {

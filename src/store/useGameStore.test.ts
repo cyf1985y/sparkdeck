@@ -93,10 +93,11 @@ describe('game store', () => {
     expect(session().phase).toBe('playing');
   });
 
-  it('wildcards keep the turn; grant_pass adds a pass once; delegate flags the next card', () => {
+  it('wildcards keep the turn; grant_pass adds a pass once; delegate and pick flag the next card', () => {
     let sawGrant = false;
     let sawDelegate = false;
-    for (let attempt = 0; attempt < 40 && !(sawGrant && sawDelegate); attempt++) {
+    let sawPick = false;
+    for (let attempt = 0; attempt < 40 && !(sawGrant && sawDelegate && sawPick); attempt++) {
       start(['A', 'B'], { selectedDecks: ['friends'], depthMode: 'mixed' });
       while (session().phase === 'playing') {
         const card = current();
@@ -120,9 +121,15 @@ describe('game store', () => {
         } else {
           expect(session().delegateActive).toBe(false);
         }
+        if (card.wildcardEffect === 'next_card_pick_player') {
+          sawPick = true;
+          expect(session().pickActive).toBe(true);
+        } else {
+          expect(session().pickActive).toBe(false);
+        }
       }
     }
-    expect(sawGrant && sawDelegate).toBe(true);
+    expect(sawGrant && sawDelegate && sawPick).toBe(true);
     skipWildcards();
   });
 

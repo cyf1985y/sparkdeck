@@ -45,10 +45,11 @@ describe('buildSetupPreview', () => {
   });
 
   it('warmup only excludes wildcards deeper than Lv.1', () => {
-    const p = preview(ALL, 'warmup_only');
-    const depths = p.wildcards.map((w) => SEED_CARDS.find((c) => c.id === w.id)!.depth);
-    expect(depths.every((d) => d === 1)).toBe(true);
-    expect(p.wildcardTotal).toBeLessThan(preview(ALL, 'mixed').wildcardTotal);
+    // 現行題庫的功能卡都是 Lv.1，改用自製卡驗證過濾規則。
+    const cards = [wildcard('w1', 1), wildcard('w2', 2), wildcard('w3', 3)];
+    const p = preview(['friends'], 'warmup_only', true, cards);
+    expect(p.wildcards.map((w) => w.id)).toEqual(['w1']);
+    expect(p.wildcardTotal).toBeLessThan(preview(['friends'], 'mixed', true, cards).wildcardTotal);
   });
 
   it('has no wildcards when they are turned off', () => {

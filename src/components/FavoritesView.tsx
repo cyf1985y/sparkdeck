@@ -1,6 +1,6 @@
 import { Heart } from 'lucide-react';
 import emptyFavorites from '../assets/art/empty-favorites.webp';
-import { allCards } from '../data/cards';
+import { cardLookup } from '../data/cards';
 import { useLibraryStore } from '../store/useLibraryStore';
 import type { Card } from '../types';
 import { btnGhost, DepthStars, PageHeader } from './ui';
@@ -9,8 +9,9 @@ export function FavoritesView({ onBack }: { onBack: () => void }) {
   const favorites = useLibraryStore((s) => s.favoriteCardIds);
   const customCards = useLibraryStore((s) => s.customCards);
   const toggleFavorite = useLibraryStore((s) => s.toggleFavorite);
-  const byId = new Map(allCards(customCards).map((c) => [c.id, c]));
-  const cards = favorites.map((id) => byId.get(id)).filter((c): c is Card => !!c);
+  // 用 cardLookup：換題庫前收藏的舊題也查得到。
+  const lookup = cardLookup(customCards);
+  const cards = favorites.map(lookup).filter((c): c is Card => !!c);
 
   return (
     <div className="flex h-full flex-col">

@@ -1,0 +1,716 @@
+[
+  {
+    "id": "card-001",
+    "deckIds": ["freshmen", "friends"],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "prompt": "如果新朋友只能靠觀察你的書包或房間角落來認識你，他會發現什麼意想不到的細節？",
+    "followUpPrompts": [
+      "這個習慣是從什麼時候開始的？",
+      "曾經有人因為這個細節誤會過你嗎？"
+    ]
+  },
+  {
+    "id": "card-002",
+    "deckIds": ["freshmen"],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "prompt": "大學四年裡，你最想完成一件「就算被說很廢也想試試看」的事是什麼？",
+    "followUpPrompts": [
+      "目前最大的阻礙是時間、金錢還是找不到伴？",
+      "這件事如果找現場的人一起做，你覺得誰最適合？"
+    ]
+  },
+  {
+    "id": "card-003",
+    "deckIds": ["freshmen", "workplace"],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "question",
+    "prompt": "剛進一個新群體時，你通常是「主動找人搭話型」、「觀察一陣子再出手型」還是「等人來認領型」？",
+    "followUpPrompts": [
+      "有沒有哪次被認領或主動搭話，後來變成超好朋友的經驗？",
+      "你最容易被什麼特質的人吸引而想主動認識？"
+    ]
+  },
+  {
+    "id": "card-004",
+    "deckIds": ["freshmen", "friends"],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "prompt": "你手機裡最常打開、但卻最不想被別人看到使用時數的 App 是哪一個？",
+    "followUpPrompts": [
+      "你通常都在一天當中的什麼時候滑它？",
+      "如果這個 App 明天突然下架，你的生活會發生什麼變化？"
+    ]
+  },
+  {
+    "id": "card-005",
+    "deckIds": ["freshmen"],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "prompt": "離家生活或開始自己住之後，你發現自己對「生活品質」最不能妥協的一件事是什麼？",
+    "followUpPrompts": [
+      "曾經遇過在這個點上跟你完全相反的室友或家人嗎？",
+      "為了解決這件事，你花過最貴的一筆錢是什麼？"
+    ]
+  },
+  {
+    "id": "card-006",
+    "deckIds": ["friends", "workplace"],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "prompt": "如果明天突然多出一天完全屬於自己的帶薪假，而且規定不能在家睡覺或滑手機，你會去哪裡？",
+    "followUpPrompts": [
+      "你上次一個人這樣度過一整天是什麼時候？",
+      "那裡有什麼東西是你每次去都一定會吃或做的？"
+    ]
+  },
+  {
+    "id": "card-007",
+    "deckIds": ["freshmen", "friends", "couples"],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "prompt": "你買過最衝動、但事後回想起來卻覺得「買得超值得」的東西是什麼？",
+    "followUpPrompts": [
+      "它現在還服役中嗎，還是已經變成裝飾品？",
+      "那次購買是為了犒賞自己，還是純粹被演算法燒到？"
+    ]
+  },
+  {
+    "id": "card-008",
+    "deckIds": ["parents", "friends"],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "prompt": "小時候你曾深信不疑、直到長大才發現「原來根本不是這樣」的荒謬冷知識或大人騙局是什麼？",
+    "followUpPrompts": [
+      "當初是誰騙你的？",
+      "你是怎麼發現真相的，當下有崩潰嗎？"
+    ]
+  },
+  {
+    "id": "card-009",
+    "deckIds": ["parents"],
+    "depth": 1,
+    "topic": "家庭",
+    "type": "question",
+    "prompt": "成為家長之後，你做過最「連自己以前都沒想到我會變成這樣」的一件事是什麼？",
+    "followUpPrompts": [
+      "身邊的朋友看到你這樣，有嚇一跳嗎？",
+      "如果讓十年前的自己看到這個畫面，他會說什麼？"
+    ]
+  },
+  {
+    "id": "card-010",
+    "deckIds": ["parents"],
+    "depth": 1,
+    "topic": "面對方法",
+    "type": "question",
+    "prompt": "當小孩情緒大爆發、你也快失去耐心的時候，你最常用的「現場急救降溫法」是什麼？",
+    "followUpPrompts": [
+      "這招對小孩現在的年紀還有效嗎？",
+      "通常是誰比較快冷靜下來，你還是小孩？"
+    ]
+  },
+  {
+    "id": "card-011",
+    "deckIds": ["workplace"],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "prompt": "如果可以把你每天工作或讀書的狀態比喻成一種飲料（或手搖飲配料），你覺得自己比較像哪一種？",
+    "followUpPrompts": [
+      "是早上的你跟下午的你會變成不同飲料嗎？",
+      "通常需要什麼條件，才會讓你進入最佳狀態？"
+    ]
+  },
+  {
+    "id": "card-012",
+    "deckIds": ["workplace", "freshmen"],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "question",
+    "prompt": "你有沒有一個「看起來很正經，其實私下反差很大」的興趣或怪癖？",
+    "followUpPrompts": [
+      "這個反差通常要認識你多久才會被發現？",
+      "在場有人已經猜到或看過這一面了嗎？"
+    ]
+  },
+  {
+    "id": "card-013",
+    "deckIds": ["couples", "friends"],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "prompt": "對你來說，一場「100 分的約會或朋友聚會」絕對不能缺少的元素是什麼？",
+    "followUpPrompts": [
+      "你比較在意行程豐富，還是單純有地方可以舒服聊天？",
+      "有沒有哪一次聚會雖然完全照計畫走，卻讓你覺得超無聊？"
+    ]
+  },
+  {
+    "id": "card-014",
+    "deckIds": ["freshmen", "friends", "workplace"],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "prompt": "如果必須立刻把你的人生經歷拍成一部電影，你會幫這部片取什麼片名？",
+    "followUpPrompts": [
+      "這部電影會是什麼類型（喜劇、公路片、懸疑還是紀錄片）？",
+      "片尾彩蛋會放什麼畫面？"
+    ]
+  },
+  {
+    "id": "card-015",
+    "deckIds": ["parents", "friends"],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "question",
+    "prompt": "你心目中的「終極療癒食物（Comfort Food）」是什麼？一定要在什麼情況下吃才對味？",
+    "followUpPrompts": [
+      "你有特別執著的吃法或固定要買的店家嗎？",
+      "這道食物跟你的某段回憶有關嗎？"
+    ]
+  },
+  {
+    "id": "card-016",
+    "deckIds": ["freshmen", "friends", "workplace"],
+    "depth": 2,
+    "topic": "面對方法",
+    "type": "question",
+    "prompt": "當生活、課業或工作壓力大到快爆炸時，你第一件會做來「救自己」的小事是什麼？",
+    "followUpPrompts": [
+      "通常身邊的人怎麼看得出來你正處於低潮？",
+      "這時候你希望別人來關心你，還是先讓你安靜一下？"
+    ]
+  },
+  {
+    "id": "card-017",
+    "deckIds": ["friends", "freshmen"],
+    "depth": 2,
+    "topic": "面對方法",
+    "type": "question",
+    "prompt": "回想一次你曾經做錯決定或搞砸某件事的經驗，當時是什麼念頭或誰拉了你一把，讓你走出來？",
+    "followUpPrompts": [
+      "如果現在遇到類似狀況，你的處理方式會跟當時不一樣嗎？",
+      "事後回頭看，這件事有沒有反而帶給你意想不到的收穫？"
+    ]
+  },
+  {
+    "id": "card-018",
+    "deckIds": ["friends", "workplace"],
+    "depth": 2,
+    "topic": "人生觀",
+    "type": "question",
+    "prompt": "過去這一年，有沒有哪個觀念是你曾經深信不疑、但最近卻默默改觀的？",
+    "followUpPrompts": [
+      "是什麼事件或哪個人的話讓你開始動搖？",
+      "這個轉變讓你現在過得比較輕鬆，還是更有方向？"
+    ]
+  },
+  {
+    "id": "card-019",
+    "deckIds": ["freshmen", "friends"],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "prompt": "在你的標準裡，什麼樣的特質或瞬間會讓你確定「這個人可以當一輩子的朋友」？",
+    "followUpPrompts": [
+      "反過來說，什麼行為會讓你默默把一個人從核心圈移出去？",
+      "你覺得自己也具備這個特質嗎？"
+    ]
+  },
+  {
+    "id": "card-020",
+    "deckIds": ["workplace", "freshmen"],
+    "depth": 2,
+    "topic": "面對方法",
+    "type": "question",
+    "prompt": "在團隊合作中遇到意見完全相反的夥伴時，你通常會怎麼處理？是硬碰硬講道理，還是先退一步找折衷？",
+    "followUpPrompts": [
+      "你最害怕遇到哪一種溝通類型的隊友？",
+      "有沒有哪次吵完架反而變得很有默契的經驗？"
+    ]
+  },
+  {
+    "id": "card-021",
+    "deckIds": ["friends", "couples"],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "prompt": "當你發現自己跟很在乎的人「漸行漸遠」時，你通常會主動伸手拉住對方，還是順其自然讓它淡掉？",
+    "followUpPrompts": [
+      "你有沒有曾經後悔過當時沒有多做一點什麼？",
+      "如果是對方突然疏遠你，你會直接問出口嗎？"
+    ]
+  },
+  {
+    "id": "card-022",
+    "deckIds": ["freshmen", "friends"],
+    "depth": 2,
+    "topic": "人生觀",
+    "type": "question",
+    "prompt": "你曾經做過最「不計後果」或「跳脫大家對你的期待」的決定是什麼？",
+    "followUpPrompts": [
+      "當時身邊反對聲音最大的人是誰？",
+      "如果時間倒轉重來一次，你還會做同樣的選擇嗎？"
+    ]
+  },
+  {
+    "id": "card-023",
+    "deckIds": ["parents"],
+    "depth": 2,
+    "topic": "家庭",
+    "type": "question",
+    "prompt": "成為父母之後，你發現自己最常在不知不覺中「說出小時候爸媽對你說過的話」是哪一句？",
+    "followUpPrompts": [
+      "每次講出口的當下，你自己心裡是什麼感覺？",
+      "小時候聽到這句話時，你最真實的心情是什麼？"
+    ]
+  },
+  {
+    "id": "card-024",
+    "deckIds": ["parents", "couples"],
+    "depth": 2,
+    "topic": "家庭",
+    "type": "question",
+    "prompt": "在家庭與日常分工裡，哪一件看似微小的小事，其實最容易讓你內心累積委屈或覺得沒被看見？",
+    "followUpPrompts": [
+      "你通常會直接講出來，還是悶在心裡等對方發現？",
+      "對方做什麼小舉動會讓你瞬間覺得「好啦，被療癒到了」？"
+    ]
+  },
+  {
+    "id": "card-025",
+    "deckIds": ["couples", "friends"],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "prompt": "你比較容易被「跟自己性格很像」的人吸引，還是「完全互補、擁有你沒有的特質」的人？",
+    "followUpPrompts": [
+      "實際相處下來，這種特質有沒有反而變成磨合的點？",
+      "你覺得自己在關係裡最常扮演什麼角色？"
+    ]
+  },
+  {
+    "id": "card-026",
+    "deckIds": ["workplace", "friends"],
+    "depth": 2,
+    "topic": "人生觀",
+    "type": "question",
+    "prompt": "對現在的你來說，「成功」或「過得好」最重要的三個指標是什麼？（不能只說有錢！）",
+    "followUpPrompts": [
+      "這三個指標跟五年前的你相比，有什麼改變？",
+      "目前哪一個指標是你覺得自己已經快達成的？"
+    ]
+  },
+  {
+    "id": "card-027",
+    "deckIds": ["freshmen", "friends"],
+    "depth": 2,
+    "topic": "面對方法",
+    "type": "question",
+    "prompt": "面對「別人的無心之過」或「不公平的對待」，你通常多久能真正釋懷？你有自己一套轉念的方法嗎？",
+    "followUpPrompts": [
+      "是靠自己想通，還是找特定的人抱怨完就好了？",
+      "有沒有哪件事到現在偶爾想到還是會有點在意？"
+    ]
+  },
+  {
+    "id": "card-028",
+    "deckIds": ["couples"],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "prompt": "談戀愛或相處時，你最看重對方在哪一個時刻的反應？（例如：生氣時、花錢時、面對服務生時、還是遇到突發狀況時）",
+    "followUpPrompts": [
+      "你曾因為看見某個小細節而瞬間心動或瞬間冷掉嗎？",
+      "你自己最希望對方看見你哪一面的優點？"
+    ]
+  },
+  {
+    "id": "card-029",
+    "deckIds": ["freshmen", "workplace"],
+    "depth": 2,
+    "topic": "面對方法",
+    "type": "question",
+    "prompt": "當你同時要應付好幾件重要事情、覺得自己能力不夠時，你通常怎麼排優先順序，或怎麼向人求救？",
+    "followUpPrompts": [
+      "你屬於「很容易開口求救型」還是「撐到最後一刻型」？",
+      "為什麼會有這樣的習慣？"
+    ]
+  },
+  {
+    "id": "card-030",
+    "deckIds": ["parents", "friends"],
+    "depth": 2,
+    "topic": "人生觀",
+    "type": "question",
+    "prompt": "你覺得大人世界裡最難學會、但一旦學會就海闊天空的一件事是什麼？",
+    "followUpPrompts": [
+      "你是透過什麼事件才真正學會這件事的？",
+      "如果能把這個領悟送給十年前的自己，你會怎麼跟他說？"
+    ]
+  },
+  {
+    "id": "card-031",
+    "deckIds": ["friends", "couples"],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "prompt": "身邊的人最常對你產生什麼「第一印象的誤會」？認識久了之後他們通常怎麼改觀？",
+    "followUpPrompts": [
+      "在場有人一開始也這樣誤會過你嗎？",
+      "你會刻意去打破這個第一印象，還是覺得隨緣就好？"
+    ]
+  },
+  {
+    "id": "card-032",
+    "deckIds": ["workplace"],
+    "depth": 2,
+    "topic": "人際關係",
+    "type": "question",
+    "prompt": "在工作或學習環境中，別人用什麼方式稱讚或肯定你，會讓你覺得「這個人真的懂我」？",
+    "followUpPrompts": [
+      "你有遇過哪個主管、老師或夥伴的回饋讓你記到現在？",
+      "你自己平常擅長直接稱讚別人嗎？"
+    ]
+  },
+  {
+    "id": "card-033",
+    "deckIds": ["freshmen", "friends"],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "prompt": "你這輩子收過「最懂你」或「背後故事讓你最感動」的一份禮物是什麼？",
+    "followUpPrompts": [
+      "送你禮物的人現在還有聯絡嗎？",
+      "你平常是喜歡送實用派禮物，還是驚喜派禮物的人？"
+    ]
+  },
+  {
+    "id": "card-034",
+    "deckIds": ["parents"],
+    "depth": 2,
+    "topic": "家庭",
+    "type": "question",
+    "prompt": "在孩子的成長過程中，你最希望幫他守住的「一個性格特質」是什麼（即使這特質在社會上可能有點吃虧）？",
+    "followUpPrompts": [
+      "你自己小時候有這個特質嗎，後來發生了什麼事？",
+      "你打算怎麼在日常生活中保護或培養這個特質？"
+    ]
+  },
+  {
+    "id": "card-035",
+    "deckIds": ["couples", "friends"],
+    "depth": 2,
+    "topic": "面對方法",
+    "type": "question",
+    "prompt": "當你對某個重要的人感到「非常失望」但又不想徹底斷聯時，你會怎麼消化這個落差？",
+    "followUpPrompts": [
+      "你會調整自己對他的期待值，還是會把話攤開來講？",
+      "經過這種事之後，你們的關係能回到原本的樣子嗎？"
+    ]
+  },
+  {
+    "id": "card-036",
+    "deckIds": ["friends", "parents", "couples"],
+    "depth": 3,
+    "topic": "家庭",
+    "type": "question",
+    "prompt": "你覺得自己現在的性格或習慣裡，最像爸爸或媽媽的地方是什麼？你喜歡這個部分嗎？",
+    "followUpPrompts": [
+      "如果是你比較不喜歡的部分，你有試著調整過嗎？",
+      "你有發現隨著年紀增長，自己越來越像他們了嗎？"
+    ]
+  },
+  {
+    "id": "card-037",
+    "deckIds": ["friends", "parents", "freshmen"],
+    "depth": 3,
+    "topic": "家庭",
+    "type": "question",
+    "prompt": "長大之後，你曾對原生家庭的哪一個規則或相處模式有過「原來不是每個家庭都這樣」的衝擊？",
+    "followUpPrompts": [
+      "如果未來換你組建家庭（或現在已經有了），你會保留哪個傳統、又會改掉哪個？",
+      "這個衝擊有沒有改變你看待自己父母的方式？"
+    ]
+  },
+  {
+    "id": "card-038",
+    "deckIds": ["couples", "friends"],
+    "depth": 3,
+    "topic": "感情處理",
+    "type": "question",
+    "prompt": "在親密關係或重要友情中發生衝突時，你傾向「當下立刻講清楚」還是「先冷靜各自消化再談」？",
+    "followUpPrompts": [
+      "這套處理方式曾經吃過虧或帶來什麼好處嗎？",
+      "如果對方的節奏剛好跟你完全相反，你們怎麼協調？"
+    ]
+  },
+  {
+    "id": "card-039",
+    "deckIds": ["couples"],
+    "depth": 3,
+    "topic": "感情處理",
+    "type": "question",
+    "prompt": "你認為一段好的感情裡，最重要的是「無話不談的透明」還是「保有各自空間的默契」？",
+    "followUpPrompts": [
+      "有沒有哪一次經驗讓你特別確定這個答案？",
+      "你覺得自己目前拿捏這個界線拿捏得好嗎？"
+    ]
+  },
+  {
+    "id": "card-040",
+    "deckIds": ["friends", "freshmen"],
+    "depth": 3,
+    "topic": "人生觀",
+    "type": "question",
+    "prompt": "如果十年後的自己寫一封只有三句話的信給現在的你，你最希望裡面寫些什麼？",
+    "followUpPrompts": [
+      "為了讓十年後的自己寫得出這句話，你現在最需要改變什麼？",
+      "十年後的你，最可能會感謝現在的你做了哪個決定？"
+    ]
+  },
+  {
+    "id": "card-041",
+    "deckIds": ["friends", "couples"],
+    "depth": 3,
+    "topic": "面對方法",
+    "type": "question",
+    "prompt": "你人生中有沒有經歷過一段「當時覺得天快塌下來，但現在回頭看卻成為重要轉折點」的時期？",
+    "followUpPrompts": [
+      "如果現在身邊有個朋友正經歷類似的事，你會跟他說什麼？",
+      "那段時期教會你最重要的一件事是什麼？"
+    ]
+  },
+  {
+    "id": "card-042",
+    "deckIds": ["friends", "parents"],
+    "depth": 3,
+    "topic": "人生觀",
+    "type": "question",
+    "prompt": "到目前為止，你人生中最遺憾「當時沒有勇氣說出口」或「沒有去嘗試」的一件事是什麼？",
+    "followUpPrompts": [
+      "如果現在還有機會補救或重來，你會去做嗎？",
+      "這份遺憾對你後來的選擇產生了什麼影響？"
+    ]
+  },
+  {
+    "id": "card-043",
+    "deckIds": ["couples", "friends"],
+    "depth": 3,
+    "topic": "感情處理",
+    "type": "question",
+    "prompt": "你在感情或親密關係中，最深層的「不安全感」通常來自哪裡？你現在知道怎麼安撫它了嗎？",
+    "followUpPrompts": [
+      "這份不安全感跟過去的哪段經歷有關嗎？",
+      "你希望伴侶或身邊的人在你不安時怎麼陪你？"
+    ]
+  },
+  {
+    "id": "card-044",
+    "deckIds": ["parents", "friends"],
+    "depth": 3,
+    "topic": "家庭",
+    "type": "question",
+    "prompt": "長大後跟父母相處，有沒有哪一個瞬間讓你突然覺得「爸媽真的老了」或「他們其實也很脆弱」？",
+    "followUpPrompts": [
+      "從那個瞬間之後，你跟他們的相處方式有改變嗎？",
+      "有什麼話是你一直想對爸媽說、卻還開不了口的？"
+    ]
+  },
+  {
+    "id": "card-045",
+    "deckIds": ["freshmen", "friends", "workplace"],
+    "depth": 3,
+    "topic": "人生觀",
+    "type": "question",
+    "prompt": "如果明天開始大家都會徹底忘記你過去所有「很丟臉或失敗的事」，你會因此變得更勇敢去做什麼？",
+    "followUpPrompts": [
+      "是什麼讓你覺得「別人的眼光」影響了你現在的選擇？",
+      "在場的人其實真的記得你那些糗事嗎？"
+    ]
+  },
+  {
+    "id": "card-046",
+    "deckIds": ["couples"],
+    "depth": 3,
+    "topic": "感情處理",
+    "type": "question",
+    "prompt": "你覺得「愛一個人」和「適合一起生活」之間，最大的差別是什麼？你現在更看重哪一邊？",
+    "followUpPrompts": [
+      "你曾經遇過很愛但真的不適合的人嗎？",
+      "在共同生活裡，哪一件事是絕對不能退讓的底線？"
+    ]
+  },
+  {
+    "id": "card-047",
+    "deckIds": ["friends", "parents"],
+    "depth": 3,
+    "topic": "面對方法",
+    "type": "question",
+    "prompt": "當你對現階段的人生感到「迷惘、不知道為什麼而忙」的時候，你怎麼幫自己找回重心？",
+    "followUpPrompts": [
+      "上一次有這種感覺是什麼時候，後來持續了多久？",
+      "你現在對自己的生活節奏滿意嗎？"
+    ]
+  },
+  {
+    "id": "card-048",
+    "deckIds": ["friends", "couples"],
+    "depth": 3,
+    "topic": "人際關係",
+    "type": "question",
+    "prompt": "你這輩子收到過最有力量的一句安慰或建議是什麼？是誰在什麼時候對你說的？",
+    "followUpPrompts": [
+      "這句話後來有沒有也被你拿去安慰過別人？",
+      "你覺得為什麼那句話當下能這麼精準地接住你？"
+    ]
+  },
+  {
+    "id": "card-049",
+    "deckIds": ["parents"],
+    "depth": 3,
+    "topic": "家庭",
+    "type": "question",
+    "prompt": "有了家庭或孩子之後，你覺得自己犧牲最大、但也因此長出最大韌性的部分是什麼？",
+    "followUpPrompts": [
+      "在忙碌照顧別人的時候，你怎麼留住「屬於自己」的空間？",
+      "你希望自己五年後的家庭生活是什麼樣子？"
+    ]
+  },
+  {
+    "id": "card-050",
+    "deckIds": ["workplace", "friends"],
+    "depth": 3,
+    "topic": "人生觀",
+    "type": "question",
+    "prompt": "如果不需要考慮任何人的評價跟收入高低，你覺得自己這輩子最想透過工作或創作留下什麼價值？",
+    "followUpPrompts": [
+      "現在做的事情跟這個理想之間，有連結嗎？",
+      "你有試過在業餘時間先做一點點相關的小嘗試嗎？"
+    ]
+  },
+  {
+    "id": "card-051",
+    "deckIds": ["freshmen", "friends", "parents", "couples", "workplace"],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "wildcard",
+    "prompt": "【功能卡｜指定同行】抽到此卡的人唸出下一張問題卡後，必須指定現場另一位玩家「先回答」，自己再回答。",
+    "followUpPrompts": [
+      "指定完之後，可以說說為什麼你想聽他的答案！"
+    ]
+  },
+  {
+    "id": "card-052",
+    "deckIds": ["freshmen", "friends", "workplace"],
+    "depth": 1,
+    "topic": "人際關係",
+    "type": "wildcard",
+    "prompt": "【功能卡｜第一印象】現場所有人輪流用「一個形容詞」說出對抽卡者的第一印象，最後由抽卡者揭曉自己私下其實是什麼樣的人。",
+    "followUpPrompts": [
+      "大家說的形容詞中，哪一個最讓你驚訝？"
+    ]
+  },
+  {
+    "id": "card-053",
+    "deckIds": ["friends", "parents", "couples", "workplace"],
+    "depth": 2,
+    "topic": "人生觀",
+    "type": "wildcard",
+    "prompt": "【功能卡｜全場表決】現場大家同時比出 1 到 5 分回答：「你覺得自己目前對生活的掌控感有幾分？」（1 分完全隨波逐流，5 分極度自律有規劃），再依序簡短分享。",
+    "followUpPrompts": [
+      "分數最高跟分數最低的人，你們羨慕彼此的生活狀態嗎？"
+    ]
+  },
+  {
+    "id": "card-054",
+    "deckIds": ["friends", "couples"],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "wildcard",
+    "prompt": "【功能卡｜真心誇獎】請抽卡者對現場「右手邊那個人」說出一件你真心覺得他很厲害、但平常很少當面稱讚他的優點。",
+    "followUpPrompts": [
+      "被稱讚的人，你覺得自己平常有意識到這個優點嗎？"
+    ]
+  },
+  {
+    "id": "card-055",
+    "deckIds": ["freshmen", "friends", "parents", "couples", "workplace"],
+    "depth": 1,
+    "topic": "生活趣味",
+    "type": "wildcard",
+    "prompt": "【功能卡｜Pass 補給站】抽卡者獲得額外 1 次「換一張」安全牌額度！並可直接指定現場任何一個人回答「你最近一次大笑是因為什麼事？」。",
+    "followUpPrompts": [
+      "把那件好笑的事重述給大家聽聽！"
+    ]
+  },
+  {
+    "id": "card-056",
+    "deckIds": ["freshmen", "friends"],
+    "depth": 2,
+    "topic": "生活趣味",
+    "type": "question",
+    "prompt": "如果可以立刻獲得一項「沒辦法拿來賺大錢、但能讓日常生活爽度提升 10 倍」的超能力，你想要什麼？",
+    "followUpPrompts": [
+      "你每天會在哪個時刻最需要這個能力？",
+      "現場有人選的超能力讓你覺得超聰明的嗎？"
+    ]
+  },
+  {
+    "id": "card-057",
+    "deckIds": ["couples", "parents"],
+    "depth": 2,
+    "topic": "感情處理",
+    "type": "question",
+    "prompt": "在日常生活裡，什麼樣「不花錢、但很有心」的小舉動，最能讓你感覺自己是被深刻在乎的？",
+    "followUpPrompts": [
+      "你有跟身邊的人明確表達過這件事嗎？",
+      "你平常表達在乎的方式，也是這一種嗎？"
+    ]
+  },
+  {
+    "id": "card-058",
+    "deckIds": ["freshmen", "workplace"],
+    "depth": 2,
+    "topic": "面對方法",
+    "type": "question",
+    "prompt": "遇到一個完全不熟、但必須一起合作完成任務的環境時，你會怎麼讓自己最快進入狀況？",
+    "followUpPrompts": [
+      "這套方法在哪一次新環境中特別成功或失效過？",
+      "你通常需要多久才會對一個新環境產生歸屬感？"
+    ]
+  },
+  {
+    "id": "card-059",
+    "deckIds": ["friends", "parents"],
+    "depth": 3,
+    "topic": "面對方法",
+    "type": "question",
+    "prompt": "當你發現身邊很親近的人正在走一條「你覺得很危險或會受傷的路」，你會強硬阻止，還是選擇尊重並在他身邊接住他？",
+    "followUpPrompts": [
+      "你有沒有曾經被這樣接住、或這樣接住別人的經驗？",
+      "在「給建議」和「純陪伴」之間，你現在比較傾向哪一邊？"
+    ]
+  },
+  {
+    "id": "card-060",
+    "deckIds": ["freshmen", "friends", "parents", "couples", "workplace"],
+    "depth": 3,
+    "topic": "人生觀",
+    "type": "question",
+    "prompt": "如果今天這場聚會結束後，大家只能記住你今天說過的「一件事」或「一個特質」，你最希望是哪一個？",
+    "followUpPrompts": [
+      "為什麼這個部分對現階段的你來說特別重要？"
+    ]
+  }
+]
