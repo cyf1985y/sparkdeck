@@ -16,7 +16,8 @@ export default defineConfig({
         description: '零下載、零註冊的繁中破冰話題卡，一支手機傳著玩。',
         lang: 'zh-Hant-TW',
         display: 'standalone',
-        orientation: 'portrait',
+        // 不鎖方向：手機橫放時遊戲畫面改成左右兩欄（見 index.css 的 land 變體）。
+        orientation: 'any',
         start_url: '/',
         scope: '/',
         theme_color: '#F6EFE4',

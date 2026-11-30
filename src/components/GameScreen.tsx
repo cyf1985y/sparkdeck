@@ -27,8 +27,10 @@ export function GameScreen({ session }: { session: GameSession }) {
   };
 
   return (
-    <div className="flex h-full flex-col">
-      <header className="flex items-center gap-2 px-2 pb-2">
+    // 手機橫放（land）：左欄是卡片，右欄由上而下是頂列、輪到誰、按鈕。DOM 順序不變，只靠格線放位置。
+    <div className="flex h-full flex-col land:grid land:grid-cols-[minmax(0,1fr)_17rem] land:grid-rows-[auto_auto_minmax(0,1fr)_auto] land:gap-x-1">
+      <header className="flex items-center gap-2 px-2 pb-2 land:col-start-2 land:row-start-1 land:px-0">
+
         <button type="button" className={btnGhost} onClick={() => setConfirm('end')}>
           <X className="size-5" aria-hidden="true" />
           結束
@@ -58,7 +60,8 @@ export function GameScreen({ session }: { session: GameSession }) {
       </header>
 
       {session.phase === 'finished' || !card ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center">
+        <div className="flex flex-1 flex-col items-center justify-center gap-4 px-8 text-center land:col-span-2 land:row-span-3 land:row-start-2 land:overflow-y-auto">
+
           <PartyPopper className="size-14 text-spark" aria-hidden="true" />
           <h2 className="text-2xl font-bold">牌堆抽完了</h2>
           <p className="text-muted">
@@ -80,8 +83,11 @@ export function GameScreen({ session }: { session: GameSession }) {
         </div>
       ) : (
         <>
-          <PlayerBar session={session} />
-          <div className="flex min-h-0 flex-1 flex-col px-5 pb-6">
+          <div className="land:col-start-2 land:row-start-2">
+            <PlayerBar session={session} />
+          </div>
+          <div className="flex min-h-0 flex-1 flex-col px-5 pb-6 land:col-start-1 land:row-span-4 land:row-start-1 land:px-3 land:pb-1">
+
             <CardDeck
               card={card}
               revealed={session.revealed}
@@ -93,7 +99,9 @@ export function GameScreen({ session }: { session: GameSession }) {
               onSwipe={(direction) => next(direction, answer)}
             />
           </div>
-          <div className="flex gap-2 px-5">
+          {/* 橫放時右欄窄：「已回答」排第一列滿寬，換牌與收藏在下一列。 */}
+          <div className="flex gap-2 px-5 land:col-start-2 land:row-start-4 land:flex-wrap land:px-0 land:pr-2">
+
             {!session.revealed ? (
               <button type="button" className={`${btnPrimary} flex-1`} onClick={reveal}>
                 翻牌
@@ -127,7 +135,11 @@ export function GameScreen({ session }: { session: GameSession }) {
                     aria-hidden="true"
                   />
                 </button>
-                <button type="button" className={`${btnPrimary} flex-1 px-3 whitespace-nowrap`} onClick={() => next(1, answer)}>
+                <button
+                  type="button"
+                  className={`${btnPrimary} flex-1 px-3 whitespace-nowrap land:order-first land:basis-full`}
+                  onClick={() => next(1, answer)}
+                >
                   <Check className="size-5 shrink-0 max-[359px]:hidden" aria-hidden="true" />
                   已回答
                 </button>

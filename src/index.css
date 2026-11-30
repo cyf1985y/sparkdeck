@@ -1,5 +1,10 @@
 @import 'tailwindcss';
 
+/* 寬又高的螢幕（平板、桌機）：App 收成置中的手機寬卡片。手機橫放高度不夠，不套用。 */
+@custom-variant framed (@media (min-width: 640px) and (min-height: 640px));
+/* 手機橫放：高度很矮的橫向螢幕，遊戲畫面改成左右兩欄。 */
+@custom-variant land (@media (orientation: landscape) and (max-height: 540px));
+
 @theme {
   --font-sans: 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', system-ui, sans-serif;
   --color-paper: #f6efe4;

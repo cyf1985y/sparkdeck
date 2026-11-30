@@ -41,9 +41,10 @@ export default function App() {
   const canImport = !!pendingImport && pendingImport.cards.length > 0;
 
   return (
-    // 寬螢幕（≥640px）時收成置中的手機寬卡片，避免內容在大畫面上散開、視線跳動。
-    <div className="sm:flex sm:h-dvh sm:items-center sm:justify-center sm:bg-paper-wide sm:p-4">
-    <div className="mx-auto flex h-dvh w-full max-w-md flex-col pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] sm:h-full sm:max-h-[860px] sm:overflow-hidden sm:rounded-[28px] sm:border sm:border-line sm:bg-paper sm:pt-4 sm:pb-4 sm:shadow-xl">
+    // 寬又高的螢幕收成置中的手機寬卡片，避免內容在大畫面上散開、視線跳動。
+    // 手機橫放（land）時用滿寬度，左右留出瀏海的安全區。
+    <div className="framed:flex framed:h-dvh framed:items-center framed:justify-center framed:bg-paper-wide framed:p-4">
+    <div className="mx-auto flex h-dvh w-full max-w-md flex-col pt-[max(0.75rem,env(safe-area-inset-top))] pb-[max(1rem,env(safe-area-inset-bottom))] framed:h-full framed:max-h-[860px] framed:overflow-hidden framed:rounded-[28px] framed:border framed:border-line framed:bg-paper framed:pt-4 framed:pb-4 framed:shadow-xl land:max-w-4xl land:pt-[max(0.5rem,env(safe-area-inset-top))] land:pr-[env(safe-area-inset-right)] land:pb-[max(0.5rem,env(safe-area-inset-bottom))] land:pl-[env(safe-area-inset-left)]">
       <main className="min-h-0 flex-1">
         {current === 'setup' && <GameSetup />}
         {current === 'game' && session && <GameScreen session={session} />}

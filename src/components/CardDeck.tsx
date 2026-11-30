@@ -185,7 +185,8 @@ function SwipeCard({ card, revealed, delegateActive, pickActive, exitDirection, 
                   width={900}
                   height={600}
                   draggable={false}
-                  className="aspect-[3/2] w-full shrink-0 rounded-2xl object-contain"
+                  // 橫放時高度很矮：限制圖片高度，讓題目不用捲就看得到（object-contain 保持比例，留白與卡片同色）。
+                  className="aspect-[3/2] w-full shrink-0 rounded-2xl object-contain land:max-h-[36dvh]"
                 />
                 <h2 className="mt-3 text-2xl leading-snug font-bold">{card.prompt}</h2>
               </>
