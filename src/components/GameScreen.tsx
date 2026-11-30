@@ -105,13 +105,14 @@ export function GameScreen({ session }: { session: GameSession }) {
               </button>
             ) : (
               <>
+                {/* 窄螢幕：文字不換行、縮內距，360px 以下藏圖示讓字放得下。 */}
                 <button
                   type="button"
-                  className={`${btnSecondary} flex-1`}
+                  className={`${btnSecondary} flex-1 px-3 whitespace-nowrap`}
                   disabled={player.passesRemaining <= 0}
                   onClick={() => next(-1, pass)}
                 >
-                  <Shuffle className="size-5" aria-hidden="true" />
+                  <Shuffle className="size-5 shrink-0 max-[359px]:hidden" aria-hidden="true" />
                   {player.passesRemaining > 0 ? `換一張 ×${player.passesRemaining}` : '換牌用完了'}
                 </button>
                 <button
@@ -126,8 +127,8 @@ export function GameScreen({ session }: { session: GameSession }) {
                     aria-hidden="true"
                   />
                 </button>
-                <button type="button" className={`${btnPrimary} flex-1`} onClick={() => next(1, answer)}>
-                  <Check className="size-5" aria-hidden="true" />
+                <button type="button" className={`${btnPrimary} flex-1 px-3 whitespace-nowrap`} onClick={() => next(1, answer)}>
+                  <Check className="size-5 shrink-0 max-[359px]:hidden" aria-hidden="true" />
                   已回答
                 </button>
               </>

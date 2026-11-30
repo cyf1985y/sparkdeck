@@ -57,7 +57,8 @@ export function DepthStars({ depth, showLabel = true }: { depth: DepthLevel; sho
         })}
       </span>
       {showLabel && (
-        <span className="text-xs font-bold" style={{ color: DEPTH_COLOR[depth] }} aria-hidden="true">
+        // 文字一律 muted：Lv.1／Lv.2 的等級色在卡片底色上對比不到 4.5:1，等級色只留給星星。
+        <span className="text-xs font-bold text-muted" aria-hidden="true">
           Lv.{depth} {DEPTH_LABEL[depth]}
         </span>
       )}

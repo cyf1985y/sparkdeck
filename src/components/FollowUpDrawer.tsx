@@ -15,7 +15,7 @@ export function FollowUpDrawer({ prompts, dark = false }: { prompts: string[]; d
         aria-expanded={open}
         aria-controls={id}
         onClick={() => setOpen((v) => !v)}
-        className="flex min-h-11 w-full items-center gap-2 px-3.5 text-left text-sm font-medium"
+        className="flex min-h-11 w-full items-center gap-2 px-3.5 text-left text-base font-medium"
       >
         <MessageCircleQuestion className="size-4 shrink-0" aria-hidden="true" />
         <span className="flex-1">{open ? '聽眾可以這樣追問' : '看追問提示'}</span>
@@ -35,7 +35,7 @@ export function FollowUpDrawer({ prompts, dark = false }: { prompts: string[]; d
             className="overflow-hidden"
           >
             {prompts.map((p) => (
-              <li key={p} className="px-3.5 pb-3 text-sm leading-relaxed">
+              <li key={p} className="px-3.5 pb-3 text-base leading-relaxed">
                 <span aria-hidden="true">💬 </span>
                 {p}
               </li>

@@ -25,8 +25,9 @@ const SWIPE_VELOCITY = 600;
 
 function promptSize(text: string): string {
   if (text.length <= 36) return 'text-2xl leading-snug';
-  if (text.length <= 64) return 'text-xl leading-normal';
-  return 'text-lg leading-relaxed';
+  // 長題最小停在 20px：聚會時手機放桌上或拿遠唸，18px 太小。
+  if (text.length <= 64) return 'text-[22px] leading-normal';
+  return 'text-xl leading-relaxed';
 }
 
 export function CardDeck(props: CardDeckProps) {
@@ -109,31 +110,44 @@ function SwipeCard({ card, revealed, delegateActive, pickActive, exitDirection, 
         >
           {isWildcard ? (
             <div className="flex items-center justify-between gap-2">
-              <span className="inline-flex items-center gap-2 text-sm font-bold text-lv1">
+              <span className="inline-flex items-center gap-2 text-base font-bold text-lv1">
                 {WILDCARD_ICON ? (
-                  <img src={WILDCARD_ICON} alt="" aria-hidden="true" width={36} height={36} draggable={false} className="size-9" />
+                  <img src={WILDCARD_ICON} alt="" aria-hidden="true" width={40} height={40} draggable={false} className="size-10" />
                 ) : (
                   <Sparkles className="size-4" aria-hidden="true" />
                 )}
                 功能卡
               </span>
-              <span className="text-xs font-medium text-paper/70">改變玩法的特殊卡</span>
+              <span className="text-sm font-medium text-paper/80">改變玩法的特殊卡</span>
             </div>
           ) : format ? (
             <div data-testid="card-format">
-              <div className="flex items-center justify-between gap-2">
-                <span className="inline-flex items-center gap-2 text-sm font-bold">
+              {/* 窄螢幕放不下時，深度星等整組換到下一列，不壓縮圖示或拆開文字。 */}
+              <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
+                <span className="inline-flex shrink-0 items-center gap-2 text-base font-bold whitespace-nowrap">
                   {format.icon && (
-                    <img src={format.icon} alt="" aria-hidden="true" width={36} height={36} draggable={false} className="size-9" />
+                    <img
+                      src={format.icon}
+                      alt=""
+                      aria-hidden="true"
+                      width={40}
+                      height={40}
+                      draggable={false}
+                      className="size-10 shrink-0"
+                    />
                   )}
                   {format.label}
                 </span>
-                <DepthStars depth={card.depth} />
+                <span className="shrink-0 whitespace-nowrap">
+                  <DepthStars depth={card.depth} />
+                </span>
               </div>
-              <p className="mt-1 flex justify-between gap-2 text-xs text-muted">
-                <span>{format.rule}</span>
-                <span className="shrink-0 font-medium">#{card.topic}</span>
-              </p>
+              <div className="mt-1 flex items-start justify-between gap-2">
+                <p data-testid="card-rule" className="text-sm leading-5 text-ink">
+                  {format.rule}
+                </p>
+                <span className="shrink-0 pt-0.5 text-xs font-medium text-muted">#{card.topic}</span>
+              </div>
             </div>
           ) : (
             <div className="flex items-center justify-between gap-2">
@@ -155,7 +169,9 @@ function SwipeCard({ card, revealed, delegateActive, pickActive, exitDirection, 
             </p>
           )}
 
-          <div className="flex min-h-0 flex-1 flex-col justify-center overflow-y-auto">
+          {/* 置中用內層 my-auto 而非 justify-center：內容超過高度時 auto 邊距歸零，開頭不會被推出捲動範圍。 */}
+          <div data-testid="card-body" className="flex min-h-0 flex-1 flex-col overflow-y-auto">
+            <div className="my-auto">
             {wildcard ? (
               <>
                 <h2 className="text-3xl font-bold text-lv1">{wildcard.title}</h2>
@@ -171,11 +187,12 @@ function SwipeCard({ card, revealed, delegateActive, pickActive, exitDirection, 
                   draggable={false}
                   className="aspect-[3/2] w-full shrink-0 rounded-2xl object-contain"
                 />
-                <h2 className="mt-3 text-xl leading-snug font-bold">{card.prompt}</h2>
+                <h2 className="mt-3 text-2xl leading-snug font-bold">{card.prompt}</h2>
               </>
             ) : (
               <h2 className={`font-bold ${promptSize(card.prompt)}`}>{card.prompt}</h2>
             )}
+            </div>
           </div>
 
           <FollowUpDrawer prompts={card.followUpPrompts} dark={isWildcard} />

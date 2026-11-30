@@ -32,7 +32,7 @@ export function TimerBadge({ seconds, startedAt }: TimerBadgeProps) {
     <span
       role="timer"
       aria-label={done ? '時間到' : `剩餘 ${left} 秒`}
-      className={`inline-flex h-8 items-center gap-1 rounded-full px-2.5 text-sm font-bold tabular-nums ${
+      className={`inline-flex h-9 items-center gap-1 rounded-full px-3 text-base font-bold tabular-nums ${
         done ? 'bg-lv3 text-white' : 'bg-card text-ink ring-1 ring-line'
       }`}
     >
